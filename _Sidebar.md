@@ -6,6 +6,6 @@
 **Software**
 
 **Website**
-* [Creating the Index page](https://github.com/jimmyng94/PawPulse/wiki/Creating-the-Index-page)
+* [Creating the index.html page](https://github.com/jimmyng94/PawPulse/wiki/Creating-the-index.html-page)
 * [Creating the LiveData page]
 * [Styling using CSS]
