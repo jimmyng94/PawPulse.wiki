@@ -83,7 +83,6 @@ The `initial-scale=1.0"` tells the browser that the initial zoom level of the pa
 In order to use custom fonts within our web-page we must define a link to these fonts. To find custom fonts we can use [Google Fonts](https://fonts.google.com/). Here we can search through a large library of fonts and simply select the ones we would like to use. Once the fonts have been selected we can find the desired link in the "Embed" window.
 
 For the PawPulse website it was decided to use the fonts "Jua" and "Roboto Mono". Therefore the link became `<link href="https://fonts.googleapis.com/css?family=Jua|Roboto+Mono&display=swap" rel="stylesheet">` 
-
 ### Adding the Stylesheet Link
 It is important that we link a stylesheet to web-page, this is so that the browser knows where to look for the CSS styling commands. As we have not created a stylesheet this link will not add any styling to our page, however, lets include one so that we do not forget later on. Styling is something that will be discussed later and a guide on this can be found here.
 
@@ -111,6 +110,10 @@ As stated in the Starting the HTML Document section this information is to be in
     </nav> 
   </header>   
 ``` 
+By adding this code into the index.html, saving, and opening the file using a web-browser, the navigational menu should be now be visible. It should look something like this:
+
+![PawPulse Navigation Menu](https://user-images.githubusercontent.com/60410897/79117731-d2db5a00-7d83-11ea-96b5-7550d5405965.png)
+
 ### Adding images using HTML
 The first line of the code above inserts an image into our web-page. Images can be added into a web-page in various ways, either by using HTML or CSS. Here we have used HTML to add our image, however, using CSS gives us more options and is especially useful for adjusting a background image. This process will be discussed within the CSS guide.
 
@@ -120,7 +123,7 @@ To add an image using HTML we use the `<img>` tag. This tag requires two attribu
 
 `alt` this specifies the alternate text for an image.
 
-For the PawPulse index.html page the image we would like to use is called "logo.png" and is stored in a folder called "img" within the website folder. Therefore, the file path becomes `img\logo.png`. For the alternate text we simply used a description of the image hence this becomes `pawpulse logo`. 
+For the PawPulse index.html page the image we would like to use is called "logo.png" (it can be found here) and is stored in a folder called "img" within the website folder. Therefore, the file path becomes `img\logo.png`. For the alternate text we simply used a description of the image hence this becomes `pawpulse logo`. 
 
 Finally we add an extra attribute the `class` attribute. This simply assigns a class to the image and will allow us to assign styling commands using CSS. For the PawPulse index.html we assigned this class as `header-logo`.
 
@@ -159,8 +162,6 @@ Adding these tags and the corresponding attributes to our list code we can build
 </nav>
 ```
 _Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
-
-By saving and opening the index.html file using a web-browser the navigational menu should be now be visible, and look something like this:
  
 # Creating the main content
 Lets now 
