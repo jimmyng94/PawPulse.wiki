@@ -197,6 +197,22 @@ By adding this code into the index.html, saving, and opening the file using a we
 ![PawPulse Main Content](https://user-images.githubusercontent.com/60410897/79126091-2dca7c80-7d97-11ea-8ac0-fe6cdc279183.png)
 
 ### Sections
-When creating content it can be beneficial to split our content into various sections. This is useful for many reasons and necessary if we would like to style each section differently using CSS. In order to split our content into sections we use the `<section>` tag.  
+When creating content it can be beneficial to split our content into various sections. This is useful for many reasons and necessary if we would like to style each section individually using CSS. In order to split our content into sections we use the `<section>` tag. We define each section with a class attribute so that we can refer to them when styling. If we would like more than one section to have the same styling we can simply use the same class attribute for both sections. 
+
+In the PawPulse index.html we have four individual section with the first and third section having the same styling. Here we have created three section classes `title-banner`, `index-banner1`, and `index-banner2`. The code to build these sections becomes:
+``` 
+<section class="title-banner"></section>
+
+<section class="index-banner1"></section>
+
+<section class="title-banner"></section>
+
+<section class="index-banner2"></section>
+```
+
+_The HTML div tag is also commonly used for defining groups of content, however, the div tag does not carry any information regarding the content as it is a non-semantic element (section is a semantic element). If we know that the content we are defining is to be a section then it is good practice to use the section tag instead of div._
+
+### Text Types
+In HTML there are various text types that we can use, a selection of these are given below:
 
 # Creating a bottom banner
