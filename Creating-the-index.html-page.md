@@ -164,6 +164,39 @@ Adding these tags and the corresponding attributes to our list code we can build
 _Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
  
 # Creating the main content
-Lets now 
+Lets now move on to adding the main content into the web-page. The content you add into your web-page is subjective to the developer and can consist of anything from guides to marketplaces. For the PawPulse index.html page we only require text-based content so this section will highlight how to add different types of text into your web-page. The main points covered in this section are:
+* Sections
+* Text Types
+
+As stated in the "Starting the HTML Document" section this information is to be included within the `<main></main>` tags. The final code used to create the main content for the PawPulse index.html is:
+
+```
+<main>
+  <section class="title-banner">
+    <h1>PawPulse is an opensource community focused on developing non-invasive health monitoring systems for pets</h1>
+  </section>
+			
+  <section class="index-banner1">
+    <h2>Motivation</h2>
+    <p>As a community of animal lovers we aim to help increase overall understanding of pet wellbeing and grant owners the ability to monitor their pet's health through opensource designs.</p>
+  </section>
+			
+  <section class="title-banner">
+    <h1>Current Project: Steps & Heartrate Monitor</h1>
+  </section>
+			
+  <section class="index-banner2">
+    <h2>Approach</h2>
+      <p>Our approach is to develop projects for educational purposes rather than profitability. All our designs are opensource which allows the community to actively participate in the development process.</p>
+  </section>
+</main>
+```
+
+By adding this code into the index.html, saving, and opening the file using a web-browser, the main content should now be visible. The web-page should look something like this:
+
+![PawPulse Main Content](https://user-images.githubusercontent.com/60410897/79126091-2dca7c80-7d97-11ea-8ac0-fe6cdc279183.png)
+
+### Sections
+When creating content it can be beneficial to split our content into various sections. This is useful for many reasons and necessary if we would like to style each section differently using CSS. In order to split our content into sections we use the `<section>` tag.  
 
 # Creating a bottom banner
