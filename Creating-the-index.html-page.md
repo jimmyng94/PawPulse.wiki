@@ -36,7 +36,7 @@ The `<main></main>` tags contain the main content that is displayed.
 
 The `<footer></footer>` tags contains the bottom banner content.
 
-Congratulations! You have successfully created a web-page. By opening the file with a web browser you can view the page that has been created. As the page has no content you will be looking at a plain white screen. This is not a very good web-page so lets make it more interesting by adding some content. However before we do this it is important that we define some parameters associated with the web-page. This is discussed in the next section.   
+By opening the file with a web browser you can view the page that has been created. As the page has no content you will be looking at a plain white screen. This is not a very good web-page so lets make it more interesting by adding some content. However before we do this it is important that we define some parameters associated with the web-page. This is discussed in the next section.   
 
 # Defining title, metadata and stylesheet links
 In this section we will look at certain parameters that will need to be defined for our web-page. This section will cover the following parameters:
@@ -58,17 +58,17 @@ As stated in the previous section this information is to be included within the 
 ```
 Parameter and code description for each line of code is discussed below.
 
-## Title
+### Title
 It is important that our web-page has a title. The title corresponds to the information that is displayed for the page in search-engine results and in the browser tab. The title will also be used to define the web-page if it is stored in bookmarks or favourites.
  
 To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between. For the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
 
-## Character Encoding
+### Character Encoding
 For a web browser to successfully display a web-page it must know which character set is being used. We therefore must define the character set that is being used by the web-page.
  
 To specify the character encoding use the `<meta charset="">` tag. For the PawPulse website we simply set this to utf-8 (this is already the default for HTML5, however it is still good practice to specify this). Hence the tag becomes `<meta charset="utf-8">`
 
-## Setting Viewport
+### Setting Viewport
 Nowadays it is important that the web-page we design can be viewed on differently sized monitors including hand-held devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. Responsive website design is a large topic so we will only cover the basics in this guide. What is important to note is that we initially design the web-page for small hand-held devices and then as the viewport size is increased we can adjust the layout. Further information on this will be given during the styling section available here. For now all we need to do is initially set the viewport. 
 
 We initially set the viewport using the following code `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 
@@ -79,12 +79,12 @@ The `content="width=device-width,` tells the browser that the width of the page 
 
 The `initial-scale=1.0"` tells the browser that the initial zoom level of the page is 1.
 
-## Adding the Font Link
+### Adding the Font Link
 In order to use custom fonts within our web-page we must define a link to these fonts. To find custom fonts we can use [Google Fonts](https://fonts.google.com/). Here we can search through a large library of fonts and simply select the ones we would like to use. Once the fonts have been selected we can find the desired link in the "Embed" window.
 
 For the PawPulse website it was decided to use the fonts "Jua" and "Roboto Mono". Therefore the link became `<link href="https://fonts.googleapis.com/css?family=Jua|Roboto+Mono&display=swap" rel="stylesheet">` 
 
-## Adding the Stylesheet Link
+### Adding the Stylesheet Link
 It is important that we link a stylesheet to web-page, this is so that the browser knows where to look for the CSS styling commands. As we have not created a stylesheet this link will not add any styling to our page, however, lets include one so that we do not forget later on. Styling is something that will be discussed later and a guide on this can be found here.
 
 To link the stylesheet we use the following format `<link rel="stylesheet" href="path of stylesheet file">`. For the PawPulse website the name of the stylesheet is simply style.css so the code becomes `<link rel="stylesheet" href="style.css">`
@@ -92,6 +92,73 @@ To link the stylesheet we use the following format `<link rel="stylesheet" href=
 _It is important to note that in the case of the PawPulse website the stylesheet file is kept within the same folder as the index.html file therefore we can link by simply using "style.css". If files are kept in separate folders then the full file path will have to be used. It is therefore good practice to keep all website files within the same folder._ 
 
 # Creating a top navigational menu
+Now that we have some basic parameters defined for our web-page lets start to add some content. Firstly lets add a top navigational menu so that users can navigate to other web-pages from the index.html. The navigational menu used within the PawPulse index.html has an image followed by three links hence this section will cover:
+* Adding images using HTML
+* Lists
+* Links
+
+As stated in the Starting the HTML Document section this information is to be included within the `<header></header>` tags. The final code used to create the top navigational menu for the PawPulse index.html is: 
+
+```
+  <header>
+    <img src="img\logo.png" alt="pawpulse logo" class="header-logo">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+	<li><a href="liveData.html">Live Data</a></li>
+	<li><a href="https://github.com/jimmyng94/PawPulse">Github</a></li>
+      </ul>
+    </nav> 
+  </header>   
+``` 
+### Adding images using HTML
+The first line of the code above inserts an image into our web-page. Images can be added into a web-page in various ways, either by using HTML or CSS. Here we have used HTML to add our image, however, using CSS gives us more options and is especially useful for adjusting a background image. This process will be discussed within the CSS guide.
+
+To add an image using HTML we use the `<img>` tag. This tag requires two attributes:
+
+`src` this specifies the file path used to link the image to the web-page.
+
+`alt` this specifies the alternate text for an image.
+
+For the PawPulse index.html page the image we would like to use is called "logo.png" and is stored in a folder called "img" within the website folder. Therefore, the file path becomes `img\logo.png`. For the alternate text we simply used a description of the image hence this becomes `pawpulse logo`. 
+
+Finally we add an extra attribute the `class` attribute. This simply assigns a class to the image and will allow us to assign styling commands using CSS. For the PawPulse index.html we assigned this class as `header-logo`.
+
+Adding all this information together the line of code becomes: `<img src="img\logo.png" alt="pawpulse logo" class="header-logo">`.
+
+_There are many other attributes that can be added into the <img> tag, such as width and height, that will allow you to edit the image. I find it easier to edit the image externally by using a program like Microsoft Paint and then adjust the position of the image using CSS._  
+
+### Lists
+The easiest way to create a menu is to use the list format. Here we use something called an "unordered list". To build an unordered list we must use two sets of tags the `<ul>` tag and the `<li>` tag, where:
+
+`<ul>` defines that an unordered list is being used.
+
+`<li>` defines a list element.
+
+To build the list we will open up the unordered list tag at the start of the list and close it at the end of the list. We will then encase each list element within a list element tag. For the PawPulse index.html web-page our list contains three elements "Home", "Live Data", and "Github". Therefore the code to build this list becomes:
+```
+<ul>
+  <li>Home</li>
+  <li>Live Data</li>
+  <li>Github</li>
+</ul>
+```
+### Links
+Although we have created a list the list will not act as a navigational menu until we add links. To add a link we must use the HTML hyperlink tag `<a>`. This tag is used to define a hyperlink. This tag requires one attribute `href`. This attribute defines the path that should be taken to reach the required web-page. Therefore, if we are linking to an external website we would set the attribute equal to the web-address of the web-page. If we are linking to a web-page within our website folder we set the attribute equal to the file path.
+
+As we are defining large block of links within our list we should use a `<nav>` tag. This tag effectively groups the links and give the browser extra information. Using this tag will also make it easier to style the list when using CSS.
+
+Adding these tags and the corresponding attributes to our list code we can build a navigational menu. The code becomes:
+```
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="liveData.html">Live Data</a></li>
+    <li><a href="https://github.com/jimmyng94/PawPulse">Github</a></li>
+  </ul>
+</nav>
+```
+_Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
 
 # Creating the main content
 
