@@ -280,3 +280,25 @@ To include the contact information we used an unordered list. As we want to have
   <li><h1>pawbeatstudent@gmail.com<h1></li>
 </ul>    
 ```
+
+### Licenses 
+There are many opensource licenses that you can choose from for your website and software. A list and description of these licenses can be found at https://opensource.org/licenses. PawPulse we use the ? license. 
+
+For the PawPulse index.html we add a line about the license that is being used into the list with the contact information. A `<div>` tag, `class` attribute, and `<h2>` text type are added to this line, to allow further styling options. The code therefore becomes:
+```
+<ul>
+  <li><h1>Contact us:<h1></li>
+  <li><h1>pawbeatstudent@gmail.com<h1></li>
+  <div class="footer-license"><li><h2>MIT License Copyright (c) 2020 PawPulse</h2></li></div>
+</ul>    
+```
+
+### Social Media 
+It can be beneficial to have a social media presence. For PawPusle we use primarily Instagram, Twitter, and Github. In the bottom banner we specify links to these accounts using images. To do this we must combine both the `<a>` tag and the `<img>`. In order to group these links we use the `<nav>` tag. The code for these image links becomes:
+```
+<nav class="footer-social">
+    <a href="https://www.instagram.com/paw_pulse/"><img src="img\instagram.png" alt="instagram logo"></a>
+    <a href="https://twitter.com/paw_pulse"><img src="img\twitter.png" alt="twitter logo"></a>
+    <a href="https://github.com/jimmyng94/PawPulse"><img src="img\github.png" alt="github logo"></a>
+</nav>
+```
