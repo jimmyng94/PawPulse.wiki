@@ -11,6 +11,7 @@ On this page you can find a guide on how the **index.html** page for the **PawPu
 # Starting the HTML document
 To start the document first open up your text editor and define a standard HTML format, save the file as **index.html** in your website folder. The standard format used for the PawPulse index.html is given below:
 ```
+<!DOCTYPE html>
 <html>
 
   <head>
@@ -214,5 +215,68 @@ _The HTML div tag is also commonly used for defining groups of content, however,
 
 ### Text Types
 In HTML there are various text types that we can use, a selection of these are given below:
+```
+<h1>
+<h2>
+<p>
+```
+`<h1>` heading 1 text.
+
+`<h2>` heading 2 text.
+
+`<p>` paragraph text.
+
+The reason we use different text types in our web-page is because it gives us the ability to style each text type individually. In the PawPulse index.html we use `<h1>` for text corresponding to the "title-banner" section, `<h2>` for titles within sections "index-banner1" and "index-banner2", and `<p>` for main text within sections "index-banner1" and "index-banner2". Therefore our code becomes:
+```
+<section class="title-banner">
+  <h1>Title banner text</h1>
+</section>
+			
+<section class="index-banner1">
+  <h2>Section title</h2>
+  <p>Main text</p>
+</section>
+			
+<section class="title-banner">
+  <h1>Title banner text</h1>
+</section>
+			
+<section class="index-banner2">
+  <h2>Section title</h2>
+  <p>Main text</p>
+</section>
+```
+Now by filling in the desired text at each point we end up with the full code given previously.
 
 # Creating a bottom banner
+Finally we would like to add a bottom banner to our web-page. This can hold information such as contact details, licenses, disclaimers, social media links, and a navigational menu. This section will only cover content types used in the bottom banner of the PawPulse index.html page. These are:
+* Contact Details
+* Licenses
+* Social Media Links
+
+As stated in the "Starting the HTML Document" section this information is to be included within the `<footer></footer>` tags. The final code used to create the bottom banner for the PawPulse index.html is:
+```
+<footer>
+  <ul>
+    <li><h1>Contact us:<h1></li>
+    <li><h1>pawbeatstudent@gmail.com<h1></li>
+    <div class="footer-license"><li><h2>MIT License Copyright (c) 2020 PawPulse</h2></li></div>
+  </ul>
+			
+  <div class="footer-social">
+    <a href="https://www.instagram.com/paw_pulse/"><img src="img\instagram.png" alt="instagram logo"></a>
+    <a href="https://twitter.com/paw_pulse"><img src="img\twitter.png" alt="twitter logo"></a>
+    <a href="https://github.com/jimmyng94/PawPulse"><img src="img\github.png" alt="github logo"></a>
+  </div>
+</footer>
+````
+### Contact Details
+It is important that you include some form of contact details within your website. This means that customers or users can get in touch with you if they are experiencing problems or giving feedback. It is also important that you are aware that the contact information you are adding to your web-page can be viewed by anyone and everyone. Hence I would advise against publishing your personal email address on your website unless you are ok with anyone having it. For the PawPulse website we set up a separate email address under pawbeatstudent@gmail.com to be used on the website.
+
+To include the contact information we used an unordered list. As we want to have "Contact us:" and then "pawbeatstudent@gmail.com" on different lines we gave each of these a separate list element. We also give the text type for both of these lines the `<h1>` tag. Following on from the information given on lists, the code in the footer becomes:
+```
+<ul>
+  <li><h1>Contact us:<h1></li>
+  <li><h1>pawbeatstudent@gmail.com<h1></li>
+</ul>    
+```
