@@ -160,6 +160,9 @@ Adding these tags and the corresponding attributes to our list code we can build
 ```
 _Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
 
+By saving and opening the index.html file using a web-browser the navigational menu should be now be visible, and look something like this:
+ 
 # Creating the main content
+Lets now 
 
 # Creating a bottom banner
