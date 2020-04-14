@@ -1,15 +1,16 @@
 **Wiki**
 * [Home](https://github.com/jimmyng94/PawPulse/wiki)
 
-**Installation**
-
 **Operation**
+* Overview
+* Prerequisites 
+* Installation
+* How to use
 
-**Hardware**
-
-**Software**
-
-**Website**
-* [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
-* [Displaying data in real-time using the PubNub API](https://github.com/jimmyng94/PawPulse/wiki/Displaying-data-in-real-time-using-the-PubNub-API)
-* [Styling using CSS]
+**Build Guides**
+* Hardware
+* Software
+* Website
+  *  [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
+  * [Displaying data in real-time using the PubNub API](https://github.com/jimmyng94/PawPulse/wiki/Displaying-data-in-real-time-using-the-PubNub-API)
+  * [Styling using CSS]
