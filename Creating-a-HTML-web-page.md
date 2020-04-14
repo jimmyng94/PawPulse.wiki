@@ -111,9 +111,6 @@ As stated in the Starting the HTML Document section this information is to be in
     </nav> 
   </header>   
 ``` 
-By adding this code into the index.html, saving, and opening the file using a web-browser, the navigational menu should be now be visible. It should look something like this:
-
-![PawPulse Navigation Menu](https://user-images.githubusercontent.com/60410897/79117731-d2db5a00-7d83-11ea-96b5-7550d5405965.png)
 
 ### Adding images using HTML
 The first line of the code above inserts an image into our web-page. Images can be added into a web-page in various ways, either by using HTML or CSS. Here we have used HTML to add our image, however, using CSS gives us more options and is especially useful for adjusting a background image. This process will be discussed within the CSS guide.
@@ -193,10 +190,6 @@ As stated in the "Starting the HTML Document" section this information is to be 
 </main>
 ```
 
-By adding this code into the index.html, saving, and opening the file using a web-browser, the main content should now be visible. The web-page should look something like this:
-
-![PawPulse Main Content](https://user-images.githubusercontent.com/60410897/79126091-2dca7c80-7d97-11ea-8ac0-fe6cdc279183.png)
-
 ### Sections
 When creating content it can be beneficial to split our content into various sections. This is useful for many reasons and necessary if we would like to style each section individually using CSS. In order to split our content into sections we use the `<section>` tag. We define each section with a class attribute so that we can refer to them when styling. If we would like more than one section to have the same styling we can simply use the same class attribute for both sections. 
 
@@ -273,7 +266,7 @@ As stated in the "Starting the HTML Document" section this information is to be 
 ### Contact Details
 It is important that you include some form of contact details within your website. This means that customers or users can get in touch with you if they are experiencing problems or giving feedback. It is also important that you are aware that the contact information you are adding to your web-page can be viewed by anyone and everyone. Hence I would advise against publishing your personal email address on your website unless you are ok with anyone having it. For the PawPulse website we set up a separate email address under pawbeatstudent@gmail.com to be used on the website.
 
-To include the contact information we used an unordered list. As we want to have "Contact us:" and then "pawbeatstudent@gmail.com" on different lines we gave each of these a separate list element. We also give the text type for both of these lines the `<h1>` tag. Following on from the information given on lists, the code in the footer becomes:
+To include the contact information we used an unordered list. As we want to have "Contact us:" and then "pawbeatstudent@gmail.com" on different lines we gave each of these a separate list element. We also give the text type for both of these lines the `<h1>` tag. More information on lists can be found [here](#Lists). The code in the footer becomes:
 ```
 <ul>
   <li><h1>Contact us:<h1></li>
@@ -282,14 +275,14 @@ To include the contact information we used an unordered list. As we want to have
 ```
 
 ### Licenses 
-There are many opensource licenses that you can choose from for your website and software. A list and description of these licenses can be found at https://opensource.org/licenses. PawPulse we use the ? license. 
+There are many opensource licenses that you can choose from for your website and software. A list and description of these licenses can be found at https://opensource.org/licenses. For PawPulse we use the [GNU v3.0](https://github.com/jimmyng94/PawPulse/blob/master/LICENSE) license. 
 
-For the PawPulse index.html we add a line about the license that is being used into the list with the contact information. A `<div>` tag, `class` attribute, and `<h2>` text type are added to this line, to allow further styling options. The code therefore becomes:
+For the PawPulse index.html we add a line about the license that is being used into the list with the contact information. A `<div>` tag, `class` attribute, and `<h2>` text type are added to this line to allow further styling options. The code therefore becomes:
 ```
 <ul>
   <li><h1>Contact us:<h1></li>
   <li><h1>pawbeatstudent@gmail.com<h1></li>
-  <div class="footer-license"><li><h2>MIT License Copyright (c) 2020 PawPulse</h2></li></div>
+  <div class="footer-license"><li><h2>GNU v3.0 License Copyright (c) 2020 PawPulse</h2></li></div>
 </ul>    
 ```
 
