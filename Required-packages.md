@@ -1,12 +1,8 @@
 # Required Packages
+Below is a list of the packages required
+* WiringPi
+* Fir1 Library - Bernd Porr
+* ADS1*15  Library - 
+* SparkFun blh Library - 
 
-### WiringPi
-To install on a Raspberry Pi, follow directions at the 
-
-### Fir1 Library - Bernd Porr
-
-### ADS1*15  Library - 
-This library was adapted for C++ from
-
-### SparkFun blh Library - 
-This library was adapted for C++ from
+Installation instructions for each of these packages can be found [here](https://github.com/jimmyng94/PawPulse/wiki/Installation).
