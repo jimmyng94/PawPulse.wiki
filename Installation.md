@@ -11,16 +11,25 @@ After ensuring that cmake has been installed, each of the above libraries can be
  - In your chosen directory on the Raspberry Pi terminal, type the following:
  
             git clone *copied address*
+  
+ **Note that the Github repositories of every library as well as the PawPulse software must be installed in this way.**
             
 ### Installing a Library from Github
 - Follow the above steps to clone the library's repository
-- Change the directory on the RPi's termainal to the folder containing the `LibraryName.h` and `LibraryName.cpp` files
+- Change the directory on the RPi's terminal to the folder containing the `LibraryName.h` and `LibraryName.cpp` files
 - Run the following code:
 
 		cmake .
 		make
 		sudo make install
 		sudo ldconfig
+        
+### Running the Software
+Once the libraries have been installed, change the directory of your RPi terminal to folder containing the `processing.cpp` file. Then run the following code:
+
+		cmake .
+		make
+		./ processing.cpp
 
 
 ## Required Libraries
