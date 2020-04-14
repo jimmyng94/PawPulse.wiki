@@ -31,5 +31,5 @@ Once the libraries have been installed, change the directory of your RPi termina
 		make
 		./ processing.cpp
 
-##Required Packages
-A list of required for running this software can be found [here]()
+## Required Packages
+A list of required for running this software can be found [here](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
