@@ -3,7 +3,11 @@
 
 **Operation**
 * Overview
+  * Hardware architecture
+  * Software architecture 
 * Prerequisites 
+  * Operating system
+  * Required packages
 * [Installation](https://github.com/jimmyng94/PawPulse/wiki/Installation)
 * How to use
 
