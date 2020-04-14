@@ -1,6 +1,10 @@
 **Wiki**
 * [Home](https://github.com/jimmyng94/PawPulse/wiki)
 
+**Installation**
+
+**Operation**
+
 **Hardware**
 
 **Software**
