@@ -7,5 +7,5 @@
 
 **Website**
 * [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
-* [Displaying data in real-time using the PubNub API]
+* [Displaying data in real-time using the PubNub API](https://github.com/jimmyng94/PawPulse/wiki/Displaying-data-in-real-time-using-the-PubNub-API)
 * [Styling using CSS]
