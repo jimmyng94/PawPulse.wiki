@@ -7,7 +7,7 @@
   * Software architecture 
 * Prerequisites 
   * Operating system
-  * Required packages
+  * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
 * [Installation](https://github.com/jimmyng94/PawPulse/wiki/Installation)
 * How to use
 
