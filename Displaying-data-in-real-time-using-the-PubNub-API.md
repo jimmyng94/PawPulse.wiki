@@ -20,3 +20,12 @@ This section will introduce you to the PubNub API and hopefully teach you how it
 * Testing using the PubNub console
 
 ### Introduction to the PubNub API
+The PubNub API is a free API that can be used for applications. In order to use this API within your application you must sign up for an account, this can be done at https://www.pubnub.com/. The PubNub API works by using keys and channels. Each application is designated a set of keys.
+
+### Installing PubNub
+
+### Instantiating PubNub
+
+### Subscribe and Publish
+
+# Using EON
