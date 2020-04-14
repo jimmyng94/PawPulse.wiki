@@ -6,6 +6,6 @@
 **Software**
 
 **Website**
-* [Creating the index.html page](https://github.com/jimmyng94/PawPulse/wiki/Creating-the-index.html-page)
-* [Creating the LiveData page]
+* [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
+* [Displaying data in real-time using the PubNub API]
 * [Styling using CSS]
