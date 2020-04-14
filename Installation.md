@@ -1,5 +1,5 @@
 # Installation Guide
-In order to use this software, this Github repository as well as several libraries must be installed on the Raspberry Pi. Both the ADS*15 and Fir1 libraries will be installed using cmake. Instructions for installing cmake on the Raspberry Pi can be found [here](https://cmake.org/install/).
+In order to use this software, this Github repository as well as several libraries must be installed on the Raspberry Pi. Both the ADS1*15 and Fir1 libraries will be installed using cmake. Instructions for installing cmake on the Raspberry Pi can be found [here](https://cmake.org/install/).
 
 After ensuring that cmake has been installed, each of the above libraries can be cloned and installed by doing the following:
 
