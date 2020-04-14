@@ -9,7 +9,7 @@
   * Operating system
   * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
 * Installation
-  * [Packages](https://github.com/jimmyng94/PawPulse/wiki/Installation)
+  * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation)
 * How to use
 
 **Build Guides**
