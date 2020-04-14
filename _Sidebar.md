@@ -4,7 +4,7 @@
 **Operation**
 * Overview
 * Prerequisites 
-* Installation
+* [Installation](https://github.com/jimmyng94/PawPulse/wiki/Installation)
 * How to use
 
 **Build Guides**
