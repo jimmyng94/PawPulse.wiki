@@ -31,17 +31,5 @@ Once the libraries have been installed, change the directory of your RPi termina
 		make
 		./ processing.cpp
 
-
-## Required Libraries
-
-### WiringPi
-The WiringPi library is a way for the RPi to easily communicate with several devices and sensors. It should already be installed on the Raspberry Pi, however if it is not please visit the [WiringPi Website](http://wiringpi.com/download-and-install) for proper installation instructions.
-
-### Fir1 Library - Bernd Porr
-The Fir1 library creates a Finite Impulse Response filter that is used to filter noise out of the heartbeat signal from the microphone. The library can be found on Bernd Porr's [Github Repository](https://github.com/berndporr/fir1). Follow the instructions above to install on your RPi.
-
-### ADS1*15  Library - 
-This library was adapted for C++ from the [](). Follow the instructions above to install on your RPi.
-
-### SparkFun blah Library - 
-This library was adapted for C++ from
+##Required Packages
+A list of required for running this software can be found [here]()
