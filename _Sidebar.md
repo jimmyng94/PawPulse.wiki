@@ -1,9 +1,8 @@
 **Wiki**
 * [Home](https://github.com/jimmyng94/PawPulse/wiki)
 
-**Buil Guides**
-* Hardware
-  * [Assembly](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly)
+**Build Guides**
+* [Hardware Assembly](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly)
 * Software & Packages 
   * Operating system
   * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
