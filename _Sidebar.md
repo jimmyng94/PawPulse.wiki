@@ -8,7 +8,7 @@
   * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
   * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation)
 * Website
-  * [Viewing data](https://github.com/jimmyng94/PawPulse/wiki/Viewing data)
+  * [Viewing data](https://github.com/jimmyng94/PawPulse/wiki/Viewing-data)
 
 **System Architecture**
 * Hardware
