@@ -13,3 +13,7 @@ This library was adapted for C++ from the []().
 
 ### SparkFun blah Library - 
 This library was adapted for C++ from
+
+### PubNub c-core - PubNub
+
+### openSSL
