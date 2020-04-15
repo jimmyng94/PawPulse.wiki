@@ -16,4 +16,4 @@
 * Website
   * [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
   * [Styling using CSS](https://github.com/jimmyng94/PawPulse/wiki/styling-using-CSS)
-  * [Displaying data in real-time using the PubNub API](https://github.com/jimmyng94/PawPulse/wiki/Displaying-data-in-real-time-using-the-PubNub-API)
+  * [Displaying data in real-time](https://github.com/jimmyng94/PawPulse/wiki/Displaying-data-in-real-time-using-the-PubNub-API)
