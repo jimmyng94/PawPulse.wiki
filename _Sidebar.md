@@ -11,7 +11,7 @@
 * Website
 * How to use
 
-**System architecture**
+**System Architecture**
 * Hardware
 * Software
 * Website
