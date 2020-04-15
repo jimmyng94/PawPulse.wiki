@@ -1,20 +1,18 @@
 **Wiki**
 * [Home](https://github.com/jimmyng94/PawPulse/wiki)
 
-**Operation**
-* Overview
-  * Hardware architecture
-  * Software architecture 
-* Prerequisites 
-  * Operating system
-  * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
-* Installation
-  * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation)
-* How to use
-
-**Build Guides**
+**Buil Guides**
 * Hardware
   * [Assembly](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly)
+* Software & Packages 
+  * Operating system
+  * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
+  * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation)
+* Website
+* How to use
+
+**System architecture **
+* Hardware
 * Software
 * Website
   * [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
