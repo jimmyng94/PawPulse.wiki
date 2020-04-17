@@ -11,7 +11,7 @@ This page is designed to offer a full in-depth guide into the installation of th
 In order to use this software, this GitHub repository as well as several libraries must be installed on the Raspberry Pi. Both the ADS1*15 and Fir1 libraries will be installed using cmake. Instructions for installing cmake on the Raspberry Pi can be found [here](https://cmake.org/install/).
 
 ## Cloning the PawPulse Repository
-The first step is to clone the PawPulse repository to your raspberry pi. The method given in this section for cloning the PawPulse repository can also be used for cloning the required library repositories, more information on the required libraries is given [here](#Required-Libraries). 
+The first step is to clone the PawPulse repository to your Raspberry Pi. The method given in this section for cloning the PawPulse repository can also be used for cloning the required library repositories, more information on the required libraries is given [here](#Required-Libraries). 
 
 To clone a GitHub repository click the green `Clone or Download` button on the main repository page.
 
@@ -66,19 +66,19 @@ The WiringPi library is a way for the RPi to easily communicate with several dev
 ## Building PawPulse Executable Files
 ### List of Files
 With the correct libraries installed the PawPulse executable files can be made. The files that need to be made are:
-* processing.cpp
+* pawpulse.cpp
 * sendDataClient.cpp
 
 ### processing.cpp
 To build this file navigate to the `?` folder. This folder should contain the following files:
-processing.cpp
+pawpulse.cpp
 CMakeLists.txt 
 From the command line run the following code:
 ```
 cmake .
 make
 ```
-A new executable file with the name processing should now be available in the ? folder.
+A new executable file with the name pawpulse should now be available in the ? folder.
 
 _If you want to make the processing demonstration executable simply navigate to the Demo folder and run the same code. This will make processingDemo executable._
 
@@ -91,11 +91,11 @@ From the command line run the following code:
 ```
 make -f sendDataClient.mk
 ```
-A new executable file with the name sendDataClient should now be available in the sendDataClient folder.
+A new executable file with the name `sendDataClient` should now be available in the `sendDataClient` folder.
 
 ## Running the Software
-Once the libraries have been installed, change the directory of your RPi terminal to folder containing the `processing.cpp` file. Then run the following code:
+Once the libraries have been installed, change the directory of your RPi terminal to folder containing the `pawpulse.cpp` file. Then run the following code:
 
 		cmake .
 		make
-		./processing.cpp
+		./pawpulse
