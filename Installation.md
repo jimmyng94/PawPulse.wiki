@@ -98,4 +98,4 @@ Once the libraries have been installed, change the directory of your RPi termina
 
 		cmake .
 		make
-		./ processing.cpp
+		./processing.cpp
