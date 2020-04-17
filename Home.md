@@ -12,7 +12,7 @@ An overview of the system can be seen in the diagram below:
 ![system overview](https://github.com/jimmyng94/PawPulse/blob/master/media/flow%20diag.PNG?raw=true)
 
 ## Lift Off!
-- Instructions on how to assemble the [hardware](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly), install [software](), and prepare the [web page]() is all linked.
+- Instructions on how to assemble the [hardware](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly), install [software](https://github.com/jimmyng94/PawPulse/wiki/Installation), and prepare the [web page]() is all linked.
 
 ## Documentation
 
