@@ -6,7 +6,7 @@
 * [Software & Packages](https://github.com/jimmyng94/PawPulse/wiki/Software-and-Packages) 
   * Operating system
   * [Required packages](https://github.com/jimmyng94/PawPulse/wiki/Required-packages)
-  * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation)
+  * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation-Guide)
 * Website
   * [Viewing data](https://github.com/jimmyng94/PawPulse/wiki/Viewing-data)
 
