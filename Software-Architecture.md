@@ -1,0 +1,13 @@
+# Software Architecture
+
+The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The following section will describe how these inputs are measured and converted to become the outputs of BPM and Step Count.
+
+## Functions
+
+The step count and BPM calculations are done in two separate functions, and called from the main part of the programme using an interrupt.
+
+### getBPM()
+
+When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available piece of data from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available piece of data from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
+
+![initial data](https://github.com/jimmyng94/PawPulse/blob/master/media/Initial%20Data.png)
