@@ -3,7 +3,7 @@
 
 **Build Guides**
 * Hardware Assembly
-  * [Hardware Assembly](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Assembly)
+  * [Assembly Guide](https://github.com/jimmyng94/PawPulse/wiki/Assembly-Guide)
 * Software & Libraries
   * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation-Guide)
 * Website
