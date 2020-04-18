@@ -12,6 +12,7 @@
 **System Architecture**
 * Hardware
 * Software
+  * [Software Architecture](https://github.com/jimmyng94/PawPulse/wiki/Software-Architecture)
 * Website
   * [Creating a HTML web-page](https://github.com/jimmyng94/PawPulse/wiki/Creating-a-HTML-web-page)
   * [Styling using CSS](https://github.com/jimmyng94/PawPulse/wiki/styling-using-CSS)
