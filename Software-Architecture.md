@@ -8,6 +8,14 @@ The step count and BPM calculations are done in two separate functions, and call
 
 ### getBPM()
 
-When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available piece of data from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available piece of data from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
+When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
 
 ![initial data](https://github.com/jimmyng94/PawPulse/blob/master/media/Initial%20Data.png)
+
+The data is then run through an FIR filter which removes any frequencies below 15 Hz. This filters out some of the noise in the signal, and allows the heartbeat to be visible. Below are graphs of the filtered data, where the second is zoomed in to show the heartbeat.
+
+![filtered data](https://github.com/jimmyng94/PawPulse/blob/master/media/Filtered%20Data.png)
+
+![filtered data zoom](https://github.com/jimmyng94/PawPulse/blob/master/media/Filtered_Zoom.png)
+
+Next, the value is squared in order to remove all negative values.
