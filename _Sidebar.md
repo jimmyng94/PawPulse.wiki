@@ -7,7 +7,7 @@
 * Software & Libraries
   * [Installation Guide](https://github.com/jimmyng94/PawPulse/wiki/Installation-Guide)
 * Website
-  * [Viewing data](https://github.com/jimmyng94/PawPulse/wiki/Viewing-data)
+  * [Data Guide](https://github.com/jimmyng94/PawPulse/wiki/Data-Guide)
 
 **System Architecture**
 * Hardware
