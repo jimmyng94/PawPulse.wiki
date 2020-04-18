@@ -18,4 +18,13 @@ The data is then run through an FIR filter which removes any frequencies below 1
 
 ![filtered data zoom](https://github.com/jimmyng94/PawPulse/blob/master/media/Filtered_Zoom.png)
 
-Next, the value is squared in order to remove all negative values.
+Next, the value is squared in order to remove all negative values. This also allows the peaks in the data (which is where a heartbeat is present) to be more apparent, as shown below.
+
+![squared data](https://github.com/jimmyng94/PawPulse/blob/master/media/Squared.png)
+
+Finally, to extract the instantaneous BPM value from this data, the `getBPM()` code uses a series of if-statements to identify if the current value is above a threshold (indicating a peak), to determine whether this peak has already been identified and the values have not yet dropped below the threshold, and to calculate the number of samples that have been processed since the last peak. All of this is used to calculate current BPM value with the equation `Fs/t*60`, where Fs is the ADC sampling frequency of 120 Hz, and t is the number of samples since the previous peak. An if-statement is used to determine if the calculated BPM value is above 30, since anything below that is most likely an accidental blip in the data. If it is above 30, this value is then sent to the website.
+
+A graph of all of the BPM values calculated from the sample data is shown below.
+
+![bpm graph](https://github.com/jimmyng94/PawPulse/blob/master/media/BPM.png)
+
