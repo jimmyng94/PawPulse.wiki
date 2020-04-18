@@ -16,5 +16,5 @@ An overview of the system can be seen in the diagram below:
 
 ## Documentation
 
-More details on our selection and guide can be found under System Architecture. To read the documentation provided please select |[Hardware ]()|[Software]()|[WebSite]()|. 
+More details on our selection and guide can be found under System Architecture. To read the documentation provided please see the sidebar. 
 
