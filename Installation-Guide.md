@@ -14,10 +14,10 @@ The PawPulse software was designed using a Raspberry Pi 3 Model B, and has been 
 In order to use this software, this GitHub repository as well as several libraries must be installed on the Raspberry Pi. Both the ADS1*15 and Fir1 libraries will be installed using cmake. Instructions for installing cmake on the Raspberry Pi can be found [here](https://cmake.org/install/).
 
 #### SSH
-To make sure that you can access your pi while the hardware is attached to your dog we recommend setting up SSH through your local network. This is not required for software installation however is required if you wish to use our software with the hardware mounted on your dog (unless you plan to plug a monitor and keyboard into your pi while it is mounted on your dog or have another means of accessing the pi remotely). An in-depth guide into accessing your pi through your home network using SSH is available [here](https://medium.com/@jimip6c12/raspberry-pi-dummy-toturial-on-linux-server-ssh-and-tcp-ip-f9d966093e8d).  
+To make sure that you can access your RPi while the hardware is attached to your dog we recommend setting up SSH through your local network. This is not required for software installation however is required if you wish to use our software with the hardware mounted on your dog (unless you plan to plug a monitor and keyboard into your RPi while it is mounted on your dog or have another means of accessing the RPi remotely). An in-depth guide into accessing your RPi through your home network using SSH is available [here](https://medium.com/@jimip6c12/raspberry-pi-dummy-toturial-on-linux-server-ssh-and-tcp-ip-f9d966093e8d).  
 
 #### Internet Access
-To install and run the PawPulse software on your pi you will need to have internet access.
+To install and run the PawPulse software on your RPi you will need to have internet access.
 
 ## Cloning the PawPulse Repository
 The first step is to clone the PawPulse repository to your Raspberry Pi. The method given in this section for cloning the PawPulse repository can also be used for cloning the required library repositories, more information on the required libraries is given [here](#Required-Libraries). 
