@@ -1,5 +1,5 @@
 # PawPulse Website
-In order to view the data from the hardware a website has been setup. The website utilises the PubNub API in order to receive and display data in real-time. If you use the files and builds as supplied the data should be sent to the website automatically. The only requirement is that the raspberry pi being used must be connected to the internet. The website has been built to be responsive and hence can be safely viewed on phones and monitors.   
+In order to view the data from the hardware a website has been setup. The website utilises the PubNub API in order to receive and display data in real-time. If you use the files and builds as supplied the data should be sent to the website automatically. The only requirement is that the Raspberry Pi being used must be connected to the internet. The website has been built to be responsive and hence can be safely viewed on phones and monitors.   
 
 
 ### Disclaimer
