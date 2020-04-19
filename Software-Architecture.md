@@ -91,11 +91,11 @@ At the current development stage this program has been designed to run continuou
 
 ### Functions
 As described above the program utilises two main functions, these are:
-* bpm_publish
-* step_publish
+* bpm_publish()
+* step_publish()
 
 #### bpm_publish()
-The bpm_publish function has two main objectives, one is to read the data sent by the PawPulse processing program, the other is to then send this data to the PawPulse website. To achieve the first objective the pipe in which the data is to be expected must be defined as well as a message buffer. This is done using the following code:
+The bpm_publish() function has two main objectives, one is to read the data sent by the PawPulse processing program, the other is to then send this data to the PawPulse website. To achieve the first objective the pipe in which the data is to be expected must be defined as well as a message buffer. This is done using the following code:
 ```
 char bpmMsg[1024]; 
 const char * bpm_fifo = "bpm_fifo"; 
@@ -151,10 +151,10 @@ else {
 ```
 Here we use the PubNub publish() function to send bpmMsg to the defined channel. The code then utilises the PubNub await infrastructure to wait for a reply from PubNub. The reply is then tested through a series of if statements to determine whether the message was successfully sent.
 
-By nesting the sections of code that handle reading pipe data and publishing data, within a while true loop, a function is created that will continuously wait for a message to appear in the pipe and then publish it when it does so. This is exactly what the function is designed to do hence, a while true loop is used within the bpm_publish function.       
+By nesting the sections of code that handle reading pipe data and publishing data, within a while true loop, a function is created that will continuously wait for a message to appear in the pipe and then publish it when it does so. This is exactly what the function is designed to do hence, a while true loop is used within the bpm_publish() function.       
 
 #### step_publish()
-The step_publish function works in almost an identical way to the bpm_publish function. The only differences are changes in variables that influences where the data is read from and where the data is being published to. As we want to deal with the step count data we substitute bpm with step, hence the code we use to define the pipe becomes:
+The step_publish() function works in almost an identical way to the bpm_publish() function. The only differences are changes in variables that influences where the data is read from and where the data is being published to. As we want to deal with the step count data we substitute bpm with step, hence the code we use to define the pipe becomes:
 ```
 char stepMsg[1024]; 
 const char * step_fifo = "step_fifo"; 
@@ -178,7 +178,7 @@ close(fd);
 ```
 The step count data is now stored in a variable called stepMsg.
 
-For creating the PubNub instance the same code as the bpm_publish function can be used, however, the data is now to be sent to the steps channel instead of the bpm channel. A new user id is also defined so that we can distinguish between each function when monitoring network traffic. The code therefore becomes:
+For creating the PubNub instance the same code as the bpm_publish() function can be used, however, the data is now to be sent to the steps channel instead of the bpm channel. A new user id is also defined so that we can distinguish between each function when monitoring network traffic. The code therefore becomes:
 ```
 enum pubnub_res res;
 const char *channel = "step";
@@ -209,7 +209,7 @@ else {
 ```
 Here we also redefine pb and fr to pb_2 and fr_2 in order to not reuse variable names.
 
-Finally a while true loop is also used to the same effect that it is used in bpm_publish.
+Finally a while true loop is also used to the same effect that it is used in bpm_publish().
 
 ## A Note on Threading 
 As made evident from the function descriptions threads are needed to avoid the blocking introduced when waiting for pipes to be opened, therefore, the program runs each function in a separate thread. This will create a situation in which the program creates and uses two instances of PubNub with the same keys in different threads. This will create a timing issue within PubNub when we attempt to publish. To avoid the issue we must define the PubNub threadsafe mode. To do this the following code is used:
