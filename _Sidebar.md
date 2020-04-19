@@ -10,7 +10,7 @@
   * [Data Guide](https://github.com/jimmyng94/PawPulse/wiki/Data-Guide)
 
 **System Architecture**
-* [Hardware]
+* Hardware
   * [Hardware Architecture](https://github.com/jimmyng94/PawPulse/wiki/Hardware-Architecture)
 * Software
   * [Software Architecture](https://github.com/jimmyng94/PawPulse/wiki/Software-Architecture)
