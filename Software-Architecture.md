@@ -17,23 +17,23 @@ The step count and BPM calculations are done in two separate functions, and call
 
 When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
 
-![initial data](https://github.com/jimmyng94/PawPulse/blob/master/media/Initial%20Data.png)
+![initial data](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Initial%20Data.png)
 
 The data is then run through an FIR filter which removes any frequencies below 15 Hz. This filters out some of the noise in the signal, and allows the heartbeat to be visible. Below are graphs of the filtered data, where the second is zoomed in to show the heartbeat.
 
-![filtered data](https://github.com/jimmyng94/PawPulse/blob/master/media/Filtered%20Data.png)
+![filtered data](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Filtered%20Data.png)
 
-![filtered data zoom](https://github.com/jimmyng94/PawPulse/blob/master/media/Filtered_Zoom.png)
+![filtered data zoom](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Filtered_Zoom.png)
 
 Next, the value is squared in order to remove all negative values. This also allows the peaks in the data (which is where a heartbeat is present) to be more apparent, as shown below.
 
-![squared data](https://github.com/jimmyng94/PawPulse/blob/master/media/Squared.png)
+![squared data](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Squared.png)
 
 Finally, to extract the instantaneous BPM value from this data, the `getBPM()` code uses a series of if-statements to identify if the current value is above a threshold (indicating a peak), to determine whether this peak has already been identified and the values have not yet dropped below the threshold, and to calculate the number of samples that have been processed since the last peak. All of this is used to calculate current BPM value with the equation `Fs/t*60`, where Fs is the ADC sampling frequency of 120 Hz, and t is the number of samples since the previous peak. An if-statement is used to determine if the calculated BPM value is above 30, since anything below that is most likely an accidental blip in the data. If it is above 30, this value is then sent to the website.
 
 A graph of all of the BPM values calculated from the sample data is shown below.
 
-![bpm graph](https://github.com/jimmyng94/PawPulse/blob/master/media/BPM.png)
+![bpm graph](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/BPM.png)
 
 ### getStep()
 
@@ -41,9 +41,9 @@ When the `getStep()` function is called, it retrieves the next available value o
 
 The magnitude of the three values is calculated by summing their squares and taking the square root. A graph of the magnitudes was created in Python and is shown below, with a zoomed-in frame of the graph following.
 
-![step magnitude](https://github.com/jimmyng94/PawPulse/blob/master/media/Step_Mag.png)
+![step magnitude](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Step_Mag.png)
 
-![step mag zoom](https://github.com/jimmyng94/PawPulse/blob/master/media/Step_Mag_Zoom.png)
+![step mag zoom](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Step_Mag_Zoom.png)
 
 To determine if a step has been taken, a series of if-statements is used to determine if the current value is above a threshold (indicating a peak in the data) and whether or not that peak has already been identified. If the peak is new, a step is added to the overall step count.
 
