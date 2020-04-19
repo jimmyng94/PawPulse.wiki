@@ -107,7 +107,7 @@ As it is unsure which program will be run first the mkfifo command has been incl
 mkfifo(bpm_fifo, 0666);
 ```
 
-After this the pipe is then opened, the data inside is read and stored in the variable bpmMsg using the following commands:
+After this the pipe is opened and the data inside is read and stored in the variable bpmMsg. Once this has been completed the pipe is then closed. To achieve this the following code is used:
 ```
  fd = open(bpm_fifo, O_RDONLY); //blocking waits for fifo to be opened on the other end
  if (fd==-1) {
@@ -120,9 +120,102 @@ After this the pipe is then opened, the data inside is read and stored in the va
 ```
 Error handling has been incorporated into this process by utilising the perror command. It is important to note that a pipe cannot be opened unless the other end of the pipe is also opened, hence the code may wait on the open command. This is known as blocking. This is perfectly fine as we want the program to wait until data is sent from the PawPulse processing program. It does however highlight that threads are required if we want to read from more than one pipe at the same time, especially if these pipes are opened at different intervals. We do not want to be stuck waiting for one pipe while there is a message available in the other.
 
-      
- 
+Now that the message has been read and stored successfully it can be published to the PubNub channel. In order to use the PubNub API a PubNub instance must first be created. To do this the following code is used:
+```
+enum pubnub_res res;
+const char *channel = "bpm";
+pubnub::context pb("publish key", "subscribe key");
+std::string uuid("RPI_BPM");
+```     
+where bpm is the name of the channel and RPI_BPM is the user id. The keys are obtained from the PawPulse PubNub account and function as passwords for defining the instance. All this information must match that being used by the website. 
+
+With a PubNub instance created data can now be published to a channel. To do this we use the following format:
+```
+printf("Start publishing to bpm channel \n");
+pubnub::futres fr = pb.publish(channel, bpmMsg);
+printf("Await publish.to bpm channel.. \n");
+res = fr.await();
+if (res == PNR_STARTED) {
+  std::cout << "await() returned unexpected: PNR_STARTED" << std::endl;
+  return -1;
+}
+if (PNR_OK == res) {
+  std::cout << "Published: " << bpmMsg << " Response from Pubnub: " << pb.last_publish_result() << std::endl;
+}
+else if (PNR_PUBLISH_FAILED == res) {
+  std::cout << "Published: " << bpmMsg << " failed on Pubnub, description: " << pb.last_publish_result() << std::endl;
+}
+else {
+  std::cout << "Publishing: " << bpmMsg << " failed with code: " << (int)res << std::endl;
+}
+```
+Here we use the PubNub publish() function to send bpmMsg to the defined channel. The code then utilises the PubNub await infrastructure to wait for a reply from PubNub. The reply is then tested through a series of if statements to determine whether the message was successfully sent.
+
+By nesting the sections of code that handle reading pipe data and publishing data, within a while true loop, a function is created that will continuously wait for a message to appear in the pipe and then publish it when it does so. This is exactly what the function is designed to do hence, a while true loop is used within the bpm_publish function.       
 
 #### step_publish()
+The step_publish function works in almost an identical way to the bpm_publish function. The only differences are changes in variables that influences where the data is read from and where the data is being published to. As we want to deal with the step count data we substitute bpm with step, hence the code we use to define the pipe becomes:
+```
+char stepMsg[1024]; 
+const char * step_fifo = "step_fifo"; 
+```
+and the mkfifo command becomes:
+```
+mkfifo(step_fifo, 0666);
+```
+Again it is important that the name of the pipe and the location of the pipe matches that used by the PawPulse processing program.
 
+The section of code used for reading the data is now:
+```
+fd = open(step_fifo, O_RDONLY); //blocking waits for fifo to be opened on the other end
+if (fd==-1) {
+  perror("open error");
+}
+if (read(fd, stepMsg, sizeof(stepMsg))==-1) {
+  perror("read error");
+}
+close(fd);
+```
+The step count data is now stored in a variable called stepMsg.
+
+For creating the PubNub instance the same code as the bpm_publish function can be used, however, the data is now to be sent to the steps channel instead of the bpm channel. A new user id is also defined so that we can distinguish between each function when monitoring network traffic. The code therefore becomes:
+```
+enum pubnub_res res;
+const char *channel = "step";
+pubnub::context pb_2("publish key", "subscribe");
+std::string uuid("RPI_STEP");
+``` 
+Again this information must match that being used by the website.
+
+The same format for publishing the data is used:
+```
+printf("Start publishing to step channel \n");
+pubnub::futres fr_2 = pb_2.publish(channel, stepMsg);
+printf("Await publish to step channel... \n");
+res = fr_2.await();
+if (res == PNR_STARTED) {
+  std::cout << "await() returned unexpected: PNR_STARTED" << std::endl;
+  return -1;
+}
+if (PNR_OK == res) {
+  std::cout << "Published: " << stepMsg << " Response from Pubnub: " << pb_2.last_publish_result() << std::endl;
+}
+else if (PNR_PUBLISH_FAILED == res) {
+  std::cout << "Published: " << stepMsg << " failed on Pubnub, description: " << pb_2.last_publish_result() << std::endl;
+}
+else {
+  std::cout << "Publishing: " << stepMsg << " failed with code: " << (int)res << std::endl;
+}
+```
+Here we also redefine pb and fr to pb_2 and fr_2 in order to not reuse variable names.
+
+Finally a while true loop is also used to the same effect that it is used in bpm_publish.
+
+## A Note on Threading 
+As made evident from the function descriptions threads are needed to avoid the blocking introduced when waiting for pipes to be opened, therefore, the program runs each function in a separate thread. This will create a situation in which the program creates and uses two instances of PubNub with the same keys in different threads. This will create a timing issue within PubNub when we attempt to publish. To avoid the issue we must define the PubNub threadsafe mode. To do this the following code is used:
+```
+#define PUBNUB_THREADSAFE
+``` 
+For more information about threading with PubnNub please refer to the PubNub SDKs available on their website or follow the link below:
+https://www.pubnub.com/docs/posix-c/pubnub-c-sdk
 
