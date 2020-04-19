@@ -1,12 +1,19 @@
 # Software Architecture
 
 #### Disclaimer
-The software of this system has been created for two separate scenarios. It was initially designed for real-time processing of inputs, however, due to complications caused by the COVID-19 pandemic, testing and further development of the real-time software had to be halted and is incomplete at this time. To simulate the real-time processing of the inputs, data that has been previously recorded will be processed one value at a time in the same way the real data was intended to be processed.
+The software of this system has been created for two separate scenarios. It was initially designed for real-time processing of inputs, however, due to complications caused by the COVID-19 pandemic, testing and further development of the real-time software had to be halted and is not guaranteed to work at this time. To simulate the real-time processing of the inputs, data that has been previously recorded will be processed one value at a time in the same way the real data was intended to be processed.
 
 ## Main Programme
 
-The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The `Functions` section describes how these inputs are measured and converted to become the outputs of BPM and Step Count.
+The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The **Functions** section describes how these inputs are measured and converted to become the outputs of BPM and Step Count.
 
+The main section of the programme has two possible executions: One if the data is not being simulated and is being received in real-time from the hardware, and one if the data has been pre-recorded and saved in a file. 
+
+If the data is not being simulated, the main programme determines if a new value is available from the ADC connected to the microphone by using an interrupt on one of the ADC's channels. If the interrupt occurs, it begins executing the functions necessary to calculate the BPM. It was intended that a similar process would be used to record values and determine a step count from the accelerometer.
+
+If the data is being simulated, the main programme reads data values out of four files: one for the ADC and three for the accelerometer. It then creates four separate arrays of these values. To send the data to the appropriate processing functions as if it were sending in real-time, a while loop is used with a usleep function. The heartbeat data was recorded at 120 Hz and the step data was recorded at 26 Hz. So for every 5 heartbeat values sent, 1 step value is sent.
+
+Threading is used in both the simulated and non-simulated scenarios to allow processing of both BPM and step count to occur simultaneously.
 
 
 ## Functions
