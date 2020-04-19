@@ -70,16 +70,117 @@ The magnitude of the three values is calculated by summing their squares and tak
 To determine if a step has been taken, a series of if-statements is used to determine if the current value is above a threshold (indicating a peak in the data) and whether or not that peak has already been identified. If the peak is new, a step is added to the overall step count.
 
 #### writeBPM()
+The writeBPM() function was created in order to send the bpm value acquired from the getBPM() function to the PawPulse web client program. To do this the function utilises named pipes to transfer information between programs. In order to used this method a couple of variables must be defined including the where the message is stored and the name/destination of the pipe being used. To do this the following code is used:
+```
+const char* bpmMsg; 
+const char* bpm_fifo = "bpm_fifo"; 
+```  
+where bpmMsg is the message variable and bpm_fifo is the name and path to the pipe being used. The pipe name and destination must match that of the pipe name and destination used by the PawPulse web client program. 
+
+In order to create the pipe the mkfifo command is used. This command takes the file pathname and mode, hence, the code becomes:
+```
+mkfifo(bpm_fifo, 0666);
+``` 
+
+Next the function checks whether there is a value within the bpm array. If so the function proceeds to send this data to the web client. As we want to be able to send all the data until the array is empty we use the following while loop:
+```
+while(_bpm.size() != 0) {}
+```  
+
+Within this while loop the function pulls the bpm value from the array and converts the format of the data into a JSON format that can be read by the website. The format has the following layout:
+```
+{"eon":{"bpm":*bpm value*}}
+```
+In order to convert the bpm value into this format the function uses the ostringstream functionality. In this format we can combine the data with a string. Once the data is in the stringstream it can be converted back into a string using the .str() function and then a pointer can be created using c_str(). The code to do all this looks like:
+```
+auto bpm = _bpm.back();
+_bpm.pop_back(); 
+ostringstream bpmMsg_oss;
+bpmMsg_oss << "{\"eon\":{\"bpm\":" << bpm << "}}";
+string bpmMsg_s = bpmMsg_oss.str();
+bpmMsg = bpmMsg_s.c_str();
+```
+
+Now that the data is in a string format and has a pointer we can use the write() function. However, before the function can write anything the pipe must first be opened. It is important to note that a pipe cannot be opened unless the other end of the pipe is also opened, hence the code may wait on the open command. This is known as blocking. The function incorporates some error handling at this stage to check that the pipe has been opened and written to correctly. After this the pipe is then closed. The code used to achieve all this is given below:
+```
+fd = open(bpm_fifo, O_WRONLY); 
+if (fd==-1) {
+  perror("open error");
+}
+if (write(fd, bpmMsg, sizeof(bpmMsg_s))==-1) {
+  perror("write error");
+}
+else {
+  printf("Message written: %s \n", bpmMsg);
+		}
+close(fd); 
+``` 
+Using the method laid out above the writeBPM() function can check if the getBPM() function has acquired data and if so will write this data to a pipe for web handling by the PawPulse web client.
 
 #### writeStep()
+The writeStep() function works the same way as the writeBPM() function however the code has been altered to check the step array for data and utilises a second pipe for transferring data to the PawPulse web client. Since a different pipe is being used the pipe name and destination must be differ to bpm_fifo. Hence the initial code becomes:
+```
+const char* stepMsg; 
+const char* step_fifo = "step_fifo"; 
+``` 
+Again the pipe is created using the mkfifo command:
+```
+mkfifo(step_fifo, 0666);
+```
+The rest of the code is identical to that of the writeBPM() with only the variable names being changed by replacing bpm with step. The JSON format is also changed to represent steps rather than bpm. Therefore the entire code within the while loop becomes:
+```
+while(_step.size() != 0) {
+  auto step = _step.back();
+  _step.pop_back(); 
+  ostringstream stepMsg_oss;
+  stepMsg_oss << "{\"eon\":{\"steps\":" << step << "}}";
+  string stepMsg_s = stepMsg_oss.str();
+  stepMsg = stepMsg_s.c_str();
+  fd = open(step_fifo, O_WRONLY); 
+  if (fd==-1) {
+    perror("open error");
+  }
+		
+  if (write(fd, stepMsg, sizeof(stepMsg_s))==-1) {
+    perror("write error");
+  }
+  else {
+    printf("Message written: %s \n", stepMsg);
+  }
+  close(fd); 
+}
+```
 
 #### sendBPM()
+Due to the blocking nature of pipes it is vital that threads are used when reading or writing to multiple pipes. This is because the program may be blocked on one pipe while there is something to do on the other pipe. For this reason the sendBPM() function was written. This function runs the writeBPM() function within its own thread. The code used to do this is:
+```
+threadRunning  = true;
+std::thread sendBPM(writeBPM); 
+sendBPM.join(); 
+threadRunning  = false;
+``` 
 
 #### sendStep()
+The sendStep() function is used for exactly the same reason as the sendBPM() function. Only that is runs the writeStep() function. Therefore the code used becomes:
+```
+threadRunning  = true;
+std::thread sendStep(writeStep); 
+sendStep.join(); 
+threadRunning  = false;
+```
 
 #### startBPM()
-
+As well as running the writeBPM() and the writeStep() functions within their own threads it is also beneficial to introduce threading within the getBPM() and getStep() functions. Hence the startBPM() and startStep() functions were written. The startBPM() function simply runs the getBPM() function in its own thread. The code to do this is:
+```
+std::thread th0(getBPM);
+th0.join();
+```
 #### startStep()
+As explained above the startStep() function simply runs the getStep() function within its own thread. the code to do this is:
+```
+std::thread th1(getStep);
+th1.join();
+```
 
 ## PawPulse Web Client Program (pawpulseWebClient.cpp)
 ### Description
@@ -211,7 +312,7 @@ Here we also redefine pb and fr to pb_2 and fr_2 in order to not reuse variable 
 
 Finally a while true loop is also used to the same effect that it is used in bpm_publish().
 
-## A Note on Threading 
+### A Note on Threading with PubNub 
 As made evident from the function descriptions threads are needed to avoid the blocking introduced when waiting for pipes to be opened, therefore, the program runs each function in a separate thread. This will create a situation in which the program creates and uses two instances of PubNub with the same keys in different threads. This will create a timing issue within PubNub when we attempt to publish. To avoid the issue we must define the PubNub threadsafe mode. To do this the following code is used:
 ```
 #define PUBNUB_THREADSAFE
