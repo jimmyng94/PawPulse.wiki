@@ -79,6 +79,8 @@ To determine if a step has been taken, a series of if-statements is used to dete
 
 #### startBPM()
 
+#### startStep()
+
 ## PawPulse Web Client Program (pawpulseWebClient.cpp)
 ### Description
 The PawPulse web client reads inputs from two named pipes, these inputs are defined by the PawPulse processing program. Each input is stored in a message variable and then published to the corresponding PubNub channel using the PubNub API. 
@@ -91,5 +93,4 @@ The program utilises two main functions:
 
 #### step_publish()
 
-### startStep()
 
