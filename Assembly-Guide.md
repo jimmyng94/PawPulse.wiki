@@ -1,4 +1,4 @@
-Building a PawPulse device requires the following item
+Building a PawPulse device requires the following items:
 | Part | Quantity|
 |-----| :-----: |
 |Raspberry Pi | 1|
@@ -18,21 +18,21 @@ Building a PawPulse device requires the following item
 |Stethoscope|1|
 |Velcro/ Hot Glue|
 
-#### Instruction
+#### Instructions
 
-1. Manufacture PCB base on the schematics found in [hardware file](https://github.com/jimmyng94/PawPulse/tree/master/Hardware). The mask, schematic and board file is provided. 
+1. Manufacture PCB base using the schematics found in the [hardware file](https://github.com/jimmyng94/PawPulse/tree/master/Hardware). The mask, schematic and board file is provided. 
 
 |  |   |
 |-----|------|
 |![Web Image](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image1.jpeg?raw=true)|![img7](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image7.jpeg?raw=true)|
 
-2. solder wire to microphone and crimp on Molex connector to ribbon cable
+2. Solder wire to microphone and crimp on Molex connector to ribbon cable
 
 |  |   |
 |-----|------|
 |![img0](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image0.jpeg?raw=true)|![img4](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image4.jpeg?raw=true)|
 
-3. Cut stethoscope tube to about 3-5cm so that the microphone could still fit and it is convenient for the stethoscope to be mounted. Ideally, the diaphragm of the stethoscope should be gently pressing against the dog’s heart for the best result.    
+3. Cut stethoscope tube to about 3-5cm long so that the microphone can still fit and it is convenient for the stethoscope to be mounted. For best results, the diaphragm of the stethoscope should be gently pressing against the dog’s heart.    
 ![img3](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image3.jpeg?raw=true)
 
 4. Mount everything onto the harness using hot glue/ velcro in the desired position shown in the figure below.
@@ -41,4 +41,4 @@ Building a PawPulse device requires the following item
 |-----|------|
 |![img8](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image8.jpeg?raw=true)|![img9](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image9.jpeg?raw=true)|
 
-5. The hardware is ready for the [software]( ).
+5. The hardware is ready for the [software](https://github.com/jimmyng94/PawPulse/tree/master/Software) to be run.
