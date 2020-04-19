@@ -17,6 +17,16 @@ Threading is used in both the simulated and non-simulated scenarios to allow pro
 
 
 ## Functions
+The following functions will be detailed below:
+
+	- getBPM()
+	- getStep()
+	- writeBPM()
+	- writeStep()
+	- startBPM()
+	- startStep()
+	- sendBPM()
+	- sendStep()
 
 The step count and BPM calculations are done in two separate functions, and called from the main part of the programme using an interrupt.
 
