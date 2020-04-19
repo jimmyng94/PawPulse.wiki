@@ -28,3 +28,15 @@ A graph of all of the BPM values calculated from the sample data is shown below.
 
 ![bpm graph](https://github.com/jimmyng94/PawPulse/blob/master/media/BPM.png)
 
+### getStep()
+
+When the `getStep()` function is called, it retrieves the next available value of x, y, and z from the accelerometer if the data is not being simulated. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available values from three arrays of pre-recorded accelerometer x, y, and z outputs. 
+
+The magnitude of the three values is calculated by summing their squares and taking the square root. A graph of the magnitudes was created in Python and is shown below, with a zoomed-in frame of the graph following.
+
+![step magnitude](https://github.com/jimmyng94/PawPulse/blob/master/media/Step_Mag.png)
+
+![step mag zoom](https://github.com/jimmyng94/PawPulse/blob/master/media/Step_Mag_Zoom.png)
+
+To determine if a step has been taken, a series of if-statements is used to determine if the current value is above a threshold (indicating a peak in the data) and whether or not that peak has already been identified. If the peak is new, a step is added to the overall step count.
+
