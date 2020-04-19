@@ -9,7 +9,7 @@ This project provides basic functionality as it is a testbed:
 
 An overview of the system can be seen in the diagram below:
 
-![system overview](https://github.com/jimmyng94/PawPulse/blob/master/media/flow%20diag.PNG?raw=true)
+![system overview](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/flowDiagram.png?raw=true)
 
 ## Lift Off!
 - Instructions on how to assemble the [hardware](https://github.com/jimmyng94/PawPulse/wiki/Assembly-Guide), install [software](https://github.com/jimmyng94/PawPulse/wiki/Installation-Guide), and prepare the [web page](https://github.com/jimmyng94/PawPulse/wiki/Data-Guide) are all linked.
