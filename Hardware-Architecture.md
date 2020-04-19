@@ -9,9 +9,9 @@ To monitor the heart rate we have evaluated 3 choices:
 
 |Type|Advantage| Disadvantage|
 |------|-----|-----|
-|Stethoscope and  Microphone|<ul><li>Can be used for listening to the heart beat.</li><li>Non-invasive and signal obtained would not be disrupted by fur.</li></ul>|<ul><li>No evidence found of previous attempts.</li><li> Only 1 digital stethoscope is found online. </li><li>Not sure if it would work on a dog.</li></ul>|
-|ECG|<ul><li>Can easily obtain the electrode.</li><li>Similar to human using ECG</li></ul>|<ul><li>Requires a fairly hairless surface.</li><li>Surface would have to be kept moist over a long period to get data continuously</li></ul>|
-|Optical|<ul><li>Sensor can be easily obtained and heart beat algorithm is built-in.</li><li>Most commonly used on smart devices</li></ul>| <ul><li>Need a hairless surface for the light to penetrate and reflect back.|
+|Stethoscope and  Microphone|<ul><li>Can be used for listening to the heart beat</li><li>Non-invasive and signal obtained would not be disrupted by fur</li></ul>|<ul><li>No evidence found of previous attempts</li><li> Only 1 digital stethoscope was found online</li><li>Not sure if it would work on a dog</li></ul>|
+|ECG|<ul><li>Can easily obtain the electrode</li><li>Similar to human using ECG</li></ul>|<ul><li>Requires a fairly hairless surface</li><li>Surface would have to be kept moist over a long period to get data continuously</li></ul>|
+|Optical|<ul><li>Sensor can be easily obtained and heart beat algorithm is built-in</li><li>Most commonly used on smart devices</li></ul>| <ul><li>Need a hairless surface for the light to penetrate and reflect back|
 
 Finally, it was decided to use a stethoscope and microphone system since it seems to be the most reasonable choice that doesn't affect the dog in any way. However, there are some challenges that were identified early in the process. Our thought process in developing the hardware is listed below.
 
