@@ -37,7 +37,7 @@ The following functions will be detailed below:
 
 #### getBPM()
 
-When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
+When the getBPM() function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
 
 ![initial data](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Initial%20Data.png)
 
@@ -51,7 +51,7 @@ Next, the value is squared in order to remove all negative values. This also all
 
 ![squared data](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/Squared.png)
 
-Finally, to extract the instantaneous BPM value from this data, the `getBPM()` code uses a series of if-statements to identify if the current value is above a threshold (indicating a peak), to determine whether this peak has already been identified and the values have not yet dropped below the threshold, and to calculate the number of samples that have been processed since the last peak. All of this is used to calculate current BPM value with the equation `Fs/t*60`, where Fs is the ADC sampling frequency of 120 Hz, and t is the number of samples since the previous peak. An if-statement is used to determine if the calculated BPM value is above 30, since anything below that is most likely an accidental blip in the data. If it is above 30, this value is then sent to the website.
+Finally, to extract the instantaneous BPM value from this data, the getBPM() code uses a series of if-statements to identify if the current value is above a threshold (indicating a peak), to determine whether this peak has already been identified and the values have not yet dropped below the threshold, and to calculate the number of samples that have been processed since the last peak. All of this is used to calculate current BPM value with the equation `Fs/t*60`, where Fs is the ADC sampling frequency of 120 Hz, and t is the number of samples since the previous peak. An if-statement is used to determine if the calculated BPM value is above 30, since anything below that is most likely an accidental blip in the data. If it is above 30, this value is then sent to the website.
 
 A graph of all of the BPM values calculated from the sample data is shown below.
 
@@ -59,7 +59,7 @@ A graph of all of the BPM values calculated from the sample data is shown below.
 
 #### getStep()
 
-When the `getStep()` function is called, it retrieves the next available value of x, y, and z from the accelerometer if the data is not being simulated. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available values from three arrays of pre-recorded accelerometer x, y, and z outputs. 
+When the getStep() function is called, it retrieves the next available value of x, y, and z from the accelerometer if the data is not being simulated. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available values from three arrays of pre-recorded accelerometer x, y, and z outputs. 
 
 The magnitude of the three values is calculated by summing their squares and taking the square root. A graph of the magnitudes was created in Python and is shown below, with a zoomed-in frame of the graph following.
 
@@ -95,7 +95,7 @@ As described above the program utilises two main functions, these are:
 * step_publish
 
 #### bpm_publish()
-The **bpm_publish** function has two main objectives, one is to read the data sent by the PawPulse processing program, the other is to then send this data to the PawPulse website. To achieve the first objective the pipe in which the data is to be expected must be defined as well as a message buffer. This is done using the following code:
+The bpm_publish function has two main objectives, one is to read the data sent by the PawPulse processing program, the other is to then send this data to the PawPulse website. To achieve the first objective the pipe in which the data is to be expected must be defined as well as a message buffer. This is done using the following code:
 ```
 char bpmMsg[1024]; 
 const char * bpm_fifo = "bpm_fifo"; 
