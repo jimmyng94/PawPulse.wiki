@@ -85,11 +85,43 @@ To determine if a step has been taken, a series of if-statements is used to dete
 ### Description
 The PawPulse web client reads inputs from two named pipes, these inputs are defined by the PawPulse processing program. Each input is stored in a message variable and then published to the corresponding PubNub channel using the PubNub API. 
 
-At the current development stage this program has been designed to run continuously and will wait for messages to appear in the pipes.     
+The program is split into two main functions, one for handling the heartrate data and the other for handling the step count data. Both functions are run independently by utilising different threads.  
+
+At the current development stage this program has been designed to run continuously and will wait for messages to appear in the pipes before sending them to the website.     
+
 ### Functions
-The program utilises two main functions:
+As described above the program utilises two main functions, these are:
+* bpm_publish
+* step_publish
 
 #### bpm_publish()
+The **bpm_publish** function has two main objectives, one is to read the data sent by the PawPulse processing program, the other is to then send this data to the PawPulse website. To achieve the first objective the pipe in which the data is to be expected must be defined as well as a message buffer. This is done using the following code:
+```
+char bpmMsg[1024]; 
+const char * bpm_fifo = "bpm_fifo"; 
+```
+where bpm_fifo is the name of the pipe being used to send data by the PawPulse processing program. It is important that the name of the pipe and the location of the pipe matches in both programs.
+
+As it is unsure which program will be run first the mkfifo command has been included into this program. This means if this program is run first it will create the named pipe. The following line of code achieves this:
+```
+mkfifo(bpm_fifo, 0666);
+```
+
+After this the pipe is then opened, the data inside is read and stored in the variable bpmMsg using the following commands:
+```
+ fd = open(bpm_fifo, O_RDONLY); //blocking waits for fifo to be opened on the other end
+ if (fd==-1) {
+   perror("open error");
+ }
+ if (read(fd, bpmMsg, sizeof(bpmMsg))==-1) {
+   perror("read error");
+ }
+ close(fd);
+```
+Error handling has been incorporated into this process by utilising the perror command. It is important to note that a pipe cannot be opened unless the other end of the pipe is also opened, hence the code may wait on the open command. This is known as blocking. This is perfectly fine as we want the program to wait until data is sent from the PawPulse processing program. It does however highlight that threads are required if we want to read from more than one pipe at the same time, especially if these pipes are opened at different intervals. We do not want to be stuck waiting for one pipe while there is a message available in the other.
+
+      
+ 
 
 #### step_publish()
 
