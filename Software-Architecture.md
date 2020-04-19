@@ -3,7 +3,11 @@
 #### Disclaimer
 The software of this system has been created for two separate scenarios. It was initially designed for real-time processing of inputs, however, due to complications caused by the COVID-19 pandemic, testing and further development had to be halted and is incomplete at this time. To simulate the real-time processing of the inputs, data that has been previously recorded will be processed one value at a time in the same way the real data was intended to be processed.
 
-The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The following section will describe how these inputs are measured and converted to become the outputs of BPM and Step Count.
+## Main Programme
+
+The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The `Functions` section describes how these inputs are measured and converted to become the outputs of BPM and Step Count.
+
+
 
 ## Functions
 
