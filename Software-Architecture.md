@@ -28,8 +28,6 @@ The following functions will be detailed below:
 	- sendBPM()
 	- sendStep()
 
-The step count and BPM calculations are done in two separate functions, and called from the main part of the programme using an interrupt.
-
 ### getBPM()
 
 When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
