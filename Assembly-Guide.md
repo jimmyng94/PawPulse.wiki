@@ -32,10 +32,10 @@ Building a PawPulse device requires the following items:
 |-----|------|
 |![img0](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image0.jpeg?raw=true)|![img4](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image4.jpeg?raw=true)|
 
-3. Cut stethoscope tube to about 3-5cm long so that the microphone can still fit and it is convenient for the stethoscope to be mounted. For best results, the diaphragm of the stethoscope should be gently pressing against the dog’s heart.    
+3. Cut stethoscope tube to about 3-5cm long so that the microphone can still fit and it is convenient for the stethoscope to be mounted.    
 ![img3](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/image3.jpeg?raw=true)
 
-4. Mount everything onto the harness using hot glue/ velcro in the desired position shown in the figure below.
+4. Mount everything onto the harness using hot glue/ velcro in the desired position shown in the figure below. For best results, the diaphragm of the stethoscope should be gently pressing against the dog’s heart.
 
 |  |   |
 |-----|------|
