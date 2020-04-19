@@ -1,34 +1,41 @@
 # Software Architecture
+The PawPulse software is divided into two main programs these are the:
+- PawPulse Processing Program (pawpulse.cpp)
+- PawPulse Web Client Program (pawpulseWebClient.cpp)
+ 
+Information for heartrate (bpm) and step count is acquired using the **pawpulse.cpp** program. This information is then passed to web client using two named pipes. The **pawpulseWebClient.cpp** program utilises the PubNub c-core library to upload this information to the PawPulse website in real-time. Threading is utilised in both programs to ensure that multiple tasks can be completed at the same time. Below is a figure underlying the software architecture and the main functions.
+
+![software Architecture](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/softwareArchitecture.png)  
 
 #### Disclaimer
 The software of this system has been created for two separate scenarios. It was initially designed for real-time processing of inputs, however, due to complications caused by the COVID-19 pandemic, testing and further development of the real-time software had to be halted and is not guaranteed to work at this time. To simulate the real-time processing of the inputs, data that has been previously recorded will be processed one value at a time in the same way the real data was intended to be processed.
 
-## Main Programme
+## PawPulse Processing Program (pawpulse.cpp)
+### Description
+The PawPulse processing program takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The **Functions** section describes how these inputs are measured and converted to become the outputs of BPM and Step Count.
 
-The PawPulse processing programme takes four inputs. The dog's heartbeat is recorded with a microphone, and the signal is converted to digital before being sent to the RPi using I2C. A gyroscope with x, y, and z channels is used to record the dog's step count. The **Functions** section describes how these inputs are measured and converted to become the outputs of BPM and Step Count.
+The main section of the program has two possible executions: One if the data is not being simulated and is being received in real-time from the hardware, and one if the data has been pre-recorded and saved in a file. 
 
-The main section of the programme has two possible executions: One if the data is not being simulated and is being received in real-time from the hardware, and one if the data has been pre-recorded and saved in a file. 
+If the data is not being simulated, the main program determines if a new value is available from the ADC connected to the microphone by using an interrupt on one of the ADC's channels. If the interrupt occurs, it begins executing the functions necessary to calculate the BPM. It was intended that a similar process would be used to record values and determine a step count from the accelerometer.
 
-If the data is not being simulated, the main programme determines if a new value is available from the ADC connected to the microphone by using an interrupt on one of the ADC's channels. If the interrupt occurs, it begins executing the functions necessary to calculate the BPM. It was intended that a similar process would be used to record values and determine a step count from the accelerometer.
-
-If the data is being simulated, the main programme reads data values out of four files: one for the ADC and three for the accelerometer. It then creates four separate arrays of these values. To send the data to the appropriate processing functions as if it were sending in real-time, a while loop is used with a usleep function. The heartbeat data was recorded at 120 Hz and the step data was recorded at 26 Hz. So for every 5 heartbeat values sent, 1 step value is sent.
+If the data is being simulated, the main program reads data values out of four files: one for the ADC and three for the accelerometer. It then creates four separate arrays of these values. To send the data to the appropriate processing functions as if it were sending in real-time, a while loop is used with a usleep function. The heartbeat data was recorded at 120 Hz and the step data was recorded at 26 Hz. So for every 5 heartbeat values sent, 1 step value is sent.
 
 Threading is used in both the simulated and non-simulated scenarios to allow processing of both BPM and step count to occur simultaneously.
 
 
-## Functions
+### Functions
 The following functions will be detailed below:
 
-	- getBPM()
-	- getStep()
-	- writeBPM()
-	- writeStep()
-	- startBPM()
-	- startStep()
-	- sendBPM()
-	- sendStep()
+- getBPM()
+- getStep()
+- writeBPM()
+- writeStep()
+- startBPM()
+- startStep()
+- sendBPM()
+- sendStep()
 
-### getBPM()
+#### getBPM()
 
 When the `getBPM()` function is called, it gets the next value of output from the microphone. If the data is not being simulated, this means that it gets the next available value from the ADC converter. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available value from an array of pre-recorded ADC outputs. The pre-recorded data shown below was graphed using Python.
 
@@ -50,7 +57,7 @@ A graph of all of the BPM values calculated from the sample data is shown below.
 
 ![bpm graph](https://github.com/jimmyng94/PawPulse/blob/master/Other/Media/BPM.png)
 
-### getStep()
+#### getStep()
 
 When the `getStep()` function is called, it retrieves the next available value of x, y, and z from the accelerometer if the data is not being simulated. If, however, the data is being simulated (as is the current case due to that being the only way it could be tested), the function gets the next available values from three arrays of pre-recorded accelerometer x, y, and z outputs. 
 
@@ -62,15 +69,27 @@ The magnitude of the three values is calculated by summing their squares and tak
 
 To determine if a step has been taken, a series of if-statements is used to determine if the current value is above a threshold (indicating a peak in the data) and whether or not that peak has already been identified. If the peak is new, a step is added to the overall step count.
 
-### writeBPM()
+#### writeBPM()
 
-### writeStep()
+#### writeStep()
 
-### sendBPM()
+#### sendBPM()
 
-### sendStep()
+#### sendStep()
 
-### startBPM()
+#### startBPM()
+
+## PawPulse Web Client Program (pawpulseWebClient.cpp)
+### Description
+The PawPulse web client reads inputs from two named pipes, these inputs are defined by the PawPulse processing program. Each input is stored in a message variable and then published to the corresponding PubNub channel using the PubNub API. 
+
+At the current development stage this program has been designed to run continuously and will wait for messages to appear in the pipes.     
+### Functions
+The program utilises two main functions:
+
+#### bpm_publish()
+
+#### step_publish()
 
 ### startStep()
 
