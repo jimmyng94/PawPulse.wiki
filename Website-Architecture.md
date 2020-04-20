@@ -88,7 +88,7 @@ It is important that we link a stylesheet to the web-page so that the browser kn
 _It is important to note that in the case of the PawPulse website the stylesheet file is kept within the same folder as the index.html file so we can link by simply using "style.css". If files are kept in separate folders then the full file path will have to be used. It is therefore good practice to keep all website files within the same folder._
 
 #### Creating a top navigational menu
-Now that we have some basic parameters defined for our web-page lets start to add some content. Firstly lets add a top navigational menu so that users can navigate to other web-pages from the index.html. The navigational menu used within the PawPulse index.html has an image followed by three links hence this section will cover:
+Now that we have some basic parameters defined for our web-page let's start to add some content. Firstly lets add a top navigational menu so that users can navigate to other web-pages from the index.html. The navigational menu used within the PawPulse index.html has an image followed by three links hence this section will cover:
 * Adding images using HTML
 * Lists
 * Links
@@ -146,7 +146,7 @@ To turn a list into a navigational menu links must be added. To add a link use t
 _Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
  
 #### Creating the main content
-For the PawPulse index.html page only text-based content is used. This section will highlight how to this was done. The main points covered in this section are:
+For the PawPulse index.html page only text-based content is used. This section will highlight how this was done. The main points covered in this section are:
 * Sections
 * Text Types
 
@@ -175,7 +175,7 @@ As stated in the "Starting the HTML Document" section this information is to be 
 ```
 
 ##### Sections
-The content is split into several section. This is useful for many reasons and necessary for styling section individually. In order to split content into sections the `<section>` tag. Each section is defined with a class attribute so that they can be referred to when styling. In the PawPulse index.html there are three different sections: `title-banner`, `index-banner1`, and `index-banner2`. The code to build these sections becomes:
+The content is split into several sections. This is useful for many reasons and necessary for styling each section individually. In order to split content into sections the `<section>` tag is used. Each section is defined with a class attribute so that it can be referred to when styling. In the PawPulse index.html there are three different sections: `title-banner`, `index-banner1`, and `index-banner2`. The code to build these sections becomes:
 ``` 
 <section class="title-banner"></section>
 
@@ -189,7 +189,7 @@ The content is split into several section. This is useful for many reasons and n
 _The HTML div tag is also commonly used for defining groups of content, however, the div tag does not carry any information regarding the content as it is a non-semantic element (section is a semantic element). If we know that the content we are defining is to be a section then it is good practice to use the section tag instead of div._
 
 ##### Text Types
-In HTML there are various text types, a selection of these are given below:
+In HTML there are various text types, a selection of which are given below:
 ```
 <h1>
 <h2>
@@ -246,7 +246,7 @@ As stated in the "Starting the HTML Document" section this information is to be 
 </footer>
 ````
 ##### Contact Details
-To include the contact information an unordered list is used. As "Contact us:" and "pawbeatstudent@gmail.com" are on different lines, each get a separate list element. The text type `<h1>` is used here.. The code in the footer becomes:
+To include the contact information an unordered list is used. As "Contact us:" and "pawbeatstudent@gmail.com" are on different lines, each get a separate list element. The text type `<h1>` is used here. The code in the footer becomes:
 ```
 <ul>
   <li><h1>Contact us:<h1></li>
@@ -255,7 +255,7 @@ To include the contact information an unordered list is used. As "Contact us:" a
 ```
 
 ##### Licenses 
-There are many opensource licenses that you can choose from for your website and software. A list and description of these licenses can be found at https://opensource.org/licenses. For PawPulse we use the [GNU v3.0](https://github.com/jimmyng94/PawPulse/blob/master/LICENSE) license. 
+There are many open-source licenses that you can choose from for your website and software. A list and description of these licenses can be found at https://opensource.org/licenses. For PawPulse we use the [GNU v3.0](https://github.com/jimmyng94/PawPulse/blob/master/LICENSE) license. 
 
 For the PawPulse index.html the license is added into the list with the contact information. A `<div>` tag, `class` attribute, and `<h2>` text type are added to this line to allow further styling options. The code therefore becomes:
 ```
@@ -267,7 +267,7 @@ For the PawPulse index.html the license is added into the list with the contact 
 ```
 
 ##### Social Media 
-For PawPusle links are created for Instagram, Twitter, and Github. Links to these accounts are defined using images. To do this the `<a>` tag and the `<img>` are used. Again a `<nav>` tag is used to group these links. The code for these image links becomes:
+Separate PawPulse links are created for Instagram, Twitter, and Github. Links to these accounts are defined using images. To do this the `<a>` tag and the `<img>` are used. Again a `<nav>` tag is used to group these links. The code for these image links becomes:
 ```
 <nav class="footer-social">
     <a href="https://www.instagram.com/paw_pulse/"><img src="img\instagram.png" alt="instagram logo"></a>
@@ -278,7 +278,7 @@ For PawPusle links are created for Instagram, Twitter, and Github. Links to thes
 
 ## Live Data File (liveData.html)
 ### Description
-The Live Data file is where the data from the PawPulse hardware is presented. This file uses HTML as well as JavaScript to complete this objective. The file utilises the PubNub API to recieve data in real-time and then plots the data using the EON graphing library. How the web-page uses these libraries will be explained below.
+The Live Data file is where the data from the PawPulse hardware is presented. This file uses HTML as well as JavaScript to complete this objective. The file utilises the PubNub API to receive data in real-time and then plots the data using the EON graphing library. How the web-page uses these libraries will be explained below.
 
 ### JavaScript Code
 This section will explain the required JavaScript elements of code used in the Live Data file for PubNub and EON.
@@ -302,7 +302,7 @@ Like the PawPulse web client program an instance of PubNub must be created befor
 where the publish and subscribe key relate to the PawPulse keys. These keys must match those being used by the PawPulse web client program.
 
 ##### Adding a Listener
-To define what is done with the data received from the PubNub channel a listener must be created. To create a listener the PubNub addListener() function can be used. Within this function different variables can be defined in order to store message information. Within the PawPulse website two variables are defined one to store the actual message data and the other to store the channel data. If statements are then used to sort the data by channel and display each message in the correct place using the getElementbyID() function. Using this function the number associated within the JSON message can be extracted from the data. The code to do all of this is:
+To define what is done with the data received from the PubNub channel a listener must be created. To create a listener the PubNub addListener() function can be used. Within this function different variables can be defined in order to store message information. Within the PawPulse website two variables are defined, one to store the actual message data and the other to store the channel data. If-statements are then used to sort the data by channel and display each message in the correct place using the getElementbyID() function. Using this function the number associated within the JSON message can be extracted from the data. The code to do all of this is:
 ```
 pubnub.addListener({ 
   message: function(m) {  
@@ -375,7 +375,7 @@ eon.chart({
 ``` 
 
 ##### Steps Chart
-To display the step count in a graphical way a chart must be built. This is done in the same way as the bpm chart The chart function takes a wide range of parameters. The parameters used for the PawPulse step count chart are: 
+To display the step count in a graphical way a chart must be built. This is done in the same way as the bpm chart. The chart function takes a wide range of parameters. The parameters used for the PawPulse step count chart are: 
 * channels - defines what channel the data is on 
 * history - defines if historical data is to be used 
 * flow - defines if chart should flow 
@@ -415,7 +415,7 @@ eon.chart({
 
 ## Style File (style.css)
 ### Description
-The Style file contains all the CSS code used for styling both the Index file and the Live Data file. This file defines all the website styling from position and size of background images to the size and fontstyle of text. This file is soley written using ths CSS language. 
+The Style file contains all the CSS code used for styling both the Index file and the Live Data file. This file defines all the website styling from position and size of background images to the size and font style of text. This file is solely written using the CSS language. 
 ### CSS Code
 CSS is a huge language with countless styling commands. This section will explain the very basics of some CSS elements used in the Style file code. Many full CSS guides can be found online.
 
@@ -430,13 +430,13 @@ In order to style any class, section, text type, etc we must somehow let the CSS
 ``` 
 
 ##### Position and Sizing
-CSS has countless ways in which an object can be position or sized. Here we will only cover the basic commands:
+CSS has countless ways in which an object can be positioned or sized. Here we will only cover the basic commands:
 * width - sets the width of the object
 * height - sets the height of the object
 * margin - sets the margin of the object
 * padding - sets the padding of the object
 
-Commands like these can be used in combination in order to correctly size or position the object as required.
+Commands like these can be used in combinations to correctly size or position the object as required.
 
 ##### Fonts
 CSS can also be used to define certain fonts that have been included in the HTML files. A list of basic font commands is given below:
