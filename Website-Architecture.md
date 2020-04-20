@@ -413,3 +413,51 @@ eon.chart({
 });
 ``` 
 
+## Style File (style.css)
+### Description
+The Style file contains all the CSS code used for styling both the Index file and the Live Data file. This file defines all the website styling from position and size of background images to the size and fontstyle of text. This file is soley written using ths CSS language. 
+### CSS Code
+CSS is a huge language with countless styling commands. This section will explain the very basics of some CSS elements used in the Style file code. Many full CSS guides can be found online.
+
+#### Styling
+##### Reset stylesheet
+In order to make sure that no browser specific default styling may affect the styling of the website it is good practice to reset the stylesheet. A full stylesheet reset is available [here](http://html5doctor.com/html-5-reset-stylesheet/). This has been included at the beginning of the style.css file.
+
+##### Defining what to Style
+In order to style any class, section, text type, etc we must somehow let the CSS document know which object we are referring to. To do this simply use the . command. An example of this is given below:
+```
+.index-banner1 {*style command*}
+``` 
+
+##### Position and Sizing
+CSS has countless ways in which an object can be position or sized. Here we will only cover the basic commands:
+* width - sets the width of the object
+* height - sets the height of the object
+* margin - sets the margin of the object
+* padding - sets the padding of the object
+
+Commands like these can be used in combination in order to correctly size or position the object as required.
+
+##### Fonts
+CSS can also be used to define certain fonts that have been included in the HTML files. A list of basic font commands is given below:
+* font-family - sets font type
+* font-weight - sets the weight of the font
+* font-size - sets the font size
+* color - sets the color
+* text-shadow - sets the size of shadow
+* text-align - aligns the text on the page
+
+##### Responsiveness 
+CSS can be used for creating responsive websites. To do this the "@media only screen and (min-width:) {}" function can be used. This function defines a minimum width that all the command in the curly brackets should be implemented after. It is therefore often best practice to initially design all the styling for a small viewport size i.e hand-held devices and then use this function to change the layout as the viewport increases. An example of how to use this function is given below:
+```
+@media only screen and (min-width: 1000px) {
+  .index-banner1 h2 {
+    padding: 15px;
+    font-family: 'Jua', sans-serif;
+    font-size: 64px;
+    color: #fff;
+    text-shadow: 4px 4px 8px #1e1e1e;
+    text-align: center;
+  }
+}
+```
