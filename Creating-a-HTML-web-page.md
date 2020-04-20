@@ -9,7 +9,7 @@ On this page you can find a guide on how the **index.html** page for the **PawPu
 * [Creating a bottom banner](#Creating-a-bottom-banner)
 
 # Starting the HTML document
-To start the document first open up your text editor and define a standard HTML format, save the file as **index.html** in your website folder. The standard format used for the PawPulse index.html is given below:
+To start the document first open up your text editor and define a standard HTML format by saving the file as **index.html** in your website folder. The standard format used for the PawPulse index.html is given below:
 ```
 <!DOCTYPE html>
 <html>
@@ -37,7 +37,7 @@ The `<main></main>` tags contain the main content that is displayed.
 
 The `<footer></footer>` tags contains the bottom banner content.
 
-By opening the file with a web browser you can view the page that has been created. As the page has no content you will be looking at a plain white screen. This is not a very good web-page so lets make it more interesting by adding some content. However before we do this it is important that we define some parameters associated with the web-page. This is discussed in the next section.   
+By opening the file with a web browser you can view the page that has been created. If the page has no content you will be looking at a plain white screen. This is not a very good web-page so let's make it more interesting by adding some content. However before we do this it is important that we define some parameters associated with the web-page. This is discussed in the next section.   
 
 # Defining title, metadata and stylesheet links
 In this section we will look at certain parameters that will need to be defined for our web-page. This section will cover the following parameters:
@@ -62,7 +62,7 @@ Parameter and code description for each line of code is discussed below.
 ### Title
 It is important that our web-page has a title. The title corresponds to the information that is displayed for the page in search-engine results and in the browser tab. The title will also be used to define the web-page if it is stored in bookmarks or favourites.
  
-To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between. For the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
+To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between the '><' brackets. For example, on the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
 
 ### Character Encoding
 For a web browser to successfully display a web-page it must know which character set is being used. We therefore must define the character set that is being used by the web-page.
@@ -70,7 +70,7 @@ For a web browser to successfully display a web-page it must know which characte
 To specify the character encoding use the `<meta charset="">` tag. For the PawPulse website we simply set this to utf-8 (this is already the default for HTML5, however it is still good practice to specify this). Hence the tag becomes `<meta charset="utf-8">`
 
 ### Setting Viewport
-Nowadays it is important that the web-page we design can be viewed on differently sized monitors including hand-held devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. Responsive website design is a large topic so we will only cover the basics in this guide. What is important to note is that we initially design the web-page for small hand-held devices and then as the viewport size is increased we can adjust the layout. Further information on this will be given during the styling section available here. For now all we need to do is initially set the viewport. 
+Nowadays it is important that the web-page we design can be viewed on differently sized monitors including handheld devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. Responsive website design is a large topic so we will only cover the basics in this guide. What is important to note is that we initially design the web-page for small hand-held devices and then as the viewport size is increased we can adjust the layout. Further information on this will be given during the styling section available here. For now all we need to do is initially set the viewport. 
 
 We initially set the viewport using the following code `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 
 
