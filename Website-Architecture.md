@@ -275,3 +275,141 @@ For PawPusle links are created for Instagram, Twitter, and Github. Links to thes
     <a href="https://github.com/jimmyng94/PawPulse"><img src="img\github.png" alt="github logo"></a>
 </nav>
 ```
+
+## Live Data File (liveData.html)
+### Description
+The Live Data file is where the data from the PawPulse hardware is presented. This file uses HTML as well as JavaScript to complete this objective. The file utilises the PubNub API to recieve data in real-time and then plots the data using the EON graphing library. How the web-page uses these libraries will be explained below.
+
+### JavaScript Code
+This section will explain the required JavaScript elements of code used in the Live Data file for PubNub and EON.
+
+#### PubNub
+##### Installing PubNub
+In order to use the PubNub library the library must first be installed. This is done by including the following code:
+```
+<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.20.2.js"></script>
+```
+
+##### Creating a PubNub Instance
+Like the PawPulse web client program an instance of PubNub must be created before interactions with the required channel can be undertaken. To do this in JavaScript the following code can be used:
+```
+  var pubnub = new PubNub({
+  publishKey: "publish key",
+  subscribeKey: "subscribe key",
+  ssl: true
+  });
+```
+where the publish and subscribe key relate to the PawPulse keys. These keys must match those being used by the PawPulse web client program.
+
+##### Adding a Listener
+To define what is done with the data received from the PubNub channel a listener must be created. To create a listener the PubNub addListener() function can be used. Within this function different variables can be defined in order to store message information. Within the PawPulse website two variables are defined one to store the actual message data and the other to store the channel data. If statements are then used to sort the data by channel and display each message in the correct place using the getElementbyID() function. Using this function the number associated within the JSON message can be extracted from the data. The code to do all of this is:
+```
+pubnub.addListener({ 
+  message: function(m) {  
+    var msg = m.message;
+    var channelName = m.channel;
+    console.log(m.message); 
+    if (channelName == "bpm") {
+      document.getElementById("bpmMsg").innerHTML = msg.eon.bpm;
+    }
+    if (channelName == "step") {			 
+      document.getElementById("stepMsg").innerHTML=msg.eon.steps;
+    }
+  }
+});
+```  
+
+##### Subscribing
+Before the Listener is able to locate the message data it must first know what channels to listen on. To do this the PubNub subscribe() function is used. This function can be used to subscribe to as many channels as needed. In this case they relate to the channels set in the PawPulse web client program. These are bpm and step. The code used to subscribe becomes:
+```
+pubnub.subscribe({ 
+  channels: ['bpm','step'] 
+});
+```
+
+#### EON
+##### Installing EON
+In order to use the EON library the library must first be installed. This is done by including the following code:
+```
+<script src="https://pubnub.github.io/eon/v/eon/1.0.0/eon.js"></script>
+<link rel="stylesheet" href="https://pubnub.github.io/eon/v/eon/1.0.0/eon.css"/>
+```
+
+##### Bpm Chart
+To display the bpm in a graphical way a chart must be built. This is a fairly straightforward process when using EON. To do this the EON chart() function is used. The chart function takes a wide range of parameters. The parameters used for the PawPulse bpm chart are: 
+* channels - defines what channel the data is on 
+* history - defines if historical data is to be used 
+* flow - defines if chart should flow 
+* limit - defines the maximum number of data points to display 
+
+Next the chart is generated using the generate parameter. This parameter can take many arguments. The arguments used for the PawPulse bpm chart are:
+* bindto - binds to div tag
+* data - defines data label and colour
+* axis - defines axis label and format
+
+By filling in the required values to code to build the chart becomes:
+```
+eon.chart({
+  pubnub: pubnub,
+  channels: ["bpm"],
+  history: false,
+  flow: true,
+  limit: 5,
+  generate: {
+    bindto: '#heartrateChart',
+    data: {
+      colors: {"bpm": "red"},
+      labels: true
+    },
+    axis: {
+      x: {
+	label: "TIME",
+	tick: { format: "%b%d-%H:%M:%S" }
+      },
+      y: {
+	label: "BPM"
+      },
+    }
+  }
+});
+``` 
+
+##### Steps Chart
+To display the step count in a graphical way a chart must be built. This is done in the same way as the bpm chart The chart function takes a wide range of parameters. The parameters used for the PawPulse step count chart are: 
+* channels - defines what channel the data is on 
+* history - defines if historical data is to be used 
+* flow - defines if chart should flow 
+* limit - defines the maximum number of data points to display 
+
+Next the chart is generated using the generate parameter. This parameter can take many arguments. The arguments used for the PawPulse step count chart are:
+* bindto - binds to div tag
+* data - defines data label and colour
+* axis - defines axis label and format
+
+By filling in the required values to code to build the chart becomes:
+```
+eon.chart({
+  pubnub: pubnub,
+  channels: ["step"],
+  history: false,
+  flow: true,
+  limit: 10,
+  generate: {
+    bindto: '#stepCountChart',
+    data: {
+      colors: {"steps": "blue"},
+      labels: true
+    },
+    axis: {
+      x: {
+        label: "TIME",
+	tick: { format: "%b%d-%H:%M:%S" }
+      },
+      y: {
+	label: "STEP COUNT"
+      },
+    }
+  }
+});
+``` 
+
