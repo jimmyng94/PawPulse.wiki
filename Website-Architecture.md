@@ -1,15 +1,15 @@
 # Website Architecture
-The PawPulse website was designed to present the data acquired from the hardware in real-time. The website is built from three files and utilises three different scripting languages HTML, JavaScript and CSS. The three files used to create the website are the:
+The PawPulse website was designed to present the data acquired from the hardware in real-time. The website is built from three files and utilises three different scripting languages HTML, JavaScript and CSS. The three files used to create the website are:
 * Index File (index.html)
 * Live Data File (liveData.html)
 * Styling File (style.css) 
-Below each file will be discussed and their main sections of code explained.
+Each file is discussed below, and their main sections of code explained.
 
 ## Index File
 ### Description 
 The Index file acts as the home page for the PawPulse website. This page displays information about the project in a professional manner and includes common website features such as a navigational menu, social media links and contact information. This file was built solely using HTML and was styled using CSS.  
 ### HTML Code
-HTML is a common web-development language used for defining the initial layout and static content of a web-page. This section will walk-through the HTML code used within the Index file. The code explained here also relates to most of the HTML used within the Live Data file.
+HTML is a common web-development language used for defining the initial layout and static content of a web-page. This section will walk-through the HTML code used within the Index file. The code explained here also relates to most of the HTML code used within the Live Data file.
 
 #### File Format
 The standard HTML format used for the PawPulse Index file is given below:
@@ -61,15 +61,15 @@ As stated in the previous section this information is to be included within the 
 ##### Title
 It is important that our web-page has a title. The title corresponds to the information that is displayed for the page in search-engine results and in the browser tab. The title will also be used to define the web-page if it is stored in bookmarks or favourites.
  
-To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between. For the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
+To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between the >< brackets. For the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
 
 ##### Character Encoding
 For a web browser to successfully display a web-page it must know which character set is being used. We therefore must define the character set that is being used by the web-page.
  
-To specify the character encoding use the `<meta charset="">` tag. For the PawPulse website we simply set this to utf-8 (this is already the default for HTML5, however it is still good practice to specify this). Hence the tag becomes `<meta charset="utf-8">`
+The character encoding is specified in the `<meta charset="">` tag. For the PawPulse website we simply set this to utf-8 (this is already the default for HTML5, however it is still good practice to specify this). Hence the tag becomes `<meta charset="utf-8">`
 
 ##### Setting Viewport
-Nowadays it is important that the web-page we design can be viewed on differently sized monitors including hand-held devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. 
+Nowadays it is important that a web-page is designed to be viewed on differently sized monitors, including hand-held devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. 
 
 We initially set the viewport using the following code `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 
 
@@ -80,12 +80,12 @@ The `content="width=device-width,` tells the browser that the width of the page 
 The `initial-scale=1.0"` tells the browser that the initial zoom level of the page is 1.
 
 ##### Adding the Font Link
-In order to use custom fonts within our web-page we must define a link to these fonts. To find custom fonts we can use [Google Fonts](https://fonts.google.com/). Here we can search through a large library of fonts and simply select the ones we would like to use. Once the fonts have been selected we can find the desired link in the "Embed" window. For the PawPulse website it was decided to use the fonts "Jua" and "Roboto Mono". Therefore the link became `<link href="https://fonts.googleapis.com/css?family=Jua|Roboto+Mono&display=swap" rel="stylesheet">` 
+In order to use custom fonts within our web-page we must define a link to these fonts. To find custom fonts we can use [Google Fonts](https://fonts.google.com/). Here we can search through a large library of fonts and simply select the ones we would like to use. Once the fonts have been selected we can find the desired link in the "Embed" window. For the PawPulse website it was decided to use the fonts [Jua](https://fonts.google.com/specimen/Jua) and [Roboto Mono](https://fonts.google.com/specimen/Roboto+Mono). Therefore the link became `<link href="https://fonts.googleapis.com/css?family=Jua|Roboto+Mono&display=swap" rel="stylesheet">` 
 
 ##### Adding the Stylesheet Link
-It is important that we link a stylesheet to web-page, this is so that the browser knows where to look for the CSS styling commands. To link the stylesheet we use the following format `<link rel="stylesheet" href="path of stylesheet file">`. For the PawPulse website the name of the stylesheet is simply style.css so the code becomes `<link rel="stylesheet" href="style.css">`
+It is important that we link a stylesheet to the web-page so that the browser knows where to look for the CSS styling commands. To link the stylesheet we use the following format `<link rel="stylesheet" href="path of stylesheet file">`. For the PawPulse website the name of the stylesheet is simply style.css so the code becomes `<link rel="stylesheet" href="style.css">`
 
-_It is important to note that in the case of the PawPulse website the stylesheet file is kept within the same folder as the index.html file therefore we can link by simply using "style.css". If files are kept in separate folders then the full file path will have to be used. It is therefore good practice to keep all website files within the same folder._
+_It is important to note that in the case of the PawPulse website the stylesheet file is kept within the same folder as the index.html file so we can link by simply using "style.css". If files are kept in separate folders then the full file path will have to be used. It is therefore good practice to keep all website files within the same folder._
 
 #### Creating a top navigational menu
 Now that we have some basic parameters defined for our web-page lets start to add some content. Firstly lets add a top navigational menu so that users can navigate to other web-pages from the index.html. The navigational menu used within the PawPulse index.html has an image followed by three links hence this section will cover:
