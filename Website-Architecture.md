@@ -10,6 +10,7 @@ Below each file will be discussed and their main sections of code explained.
 The Index file acts as the home page for the PawPulse website. This page displays information about the project in a professional manner and includes common website features such as a navigational menu, social media links and contact information. This file was built solely using HTML and was styled using CSS.  
 ### HTML Code
 HTML is a common web-development language used for defining the initial layout and static content of a web-page. This section will walk-through the HTML code used within the Index file. The code explained here also relates to most of the HTML used within the Live Data file.
+
 #### File Format
 The standard HTML format used for the PawPulse Index file is given below:
 ```
@@ -62,12 +63,12 @@ It is important that our web-page has a title. The title corresponds to the info
  
 To define the title of the web-page we simply use the HTML tag `<title></title>` and insert the title information between. For the PawPulse website we simply set the title to "PawPulse" and hence the line of code used to do this becomes: `<title>PawPulse</title>`.
 
-#### Character Encoding
+##### Character Encoding
 For a web browser to successfully display a web-page it must know which character set is being used. We therefore must define the character set that is being used by the web-page.
  
 To specify the character encoding use the `<meta charset="">` tag. For the PawPulse website we simply set this to utf-8 (this is already the default for HTML5, however it is still good practice to specify this). Hence the tag becomes `<meta charset="utf-8">`
 
-#### Setting Viewport
+##### Setting Viewport
 Nowadays it is important that the web-page we design can be viewed on differently sized monitors including hand-held devices. We therefore must develop a website that is responsive to the viewport size. This is known as a "responsive" website. 
 
 We initially set the viewport using the following code `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 
@@ -78,15 +79,15 @@ The `content="width=device-width,` tells the browser that the width of the page 
 
 The `initial-scale=1.0"` tells the browser that the initial zoom level of the page is 1.
 
-#### Adding the Font Link
+##### Adding the Font Link
 In order to use custom fonts within our web-page we must define a link to these fonts. To find custom fonts we can use [Google Fonts](https://fonts.google.com/). Here we can search through a large library of fonts and simply select the ones we would like to use. Once the fonts have been selected we can find the desired link in the "Embed" window. For the PawPulse website it was decided to use the fonts "Jua" and "Roboto Mono". Therefore the link became `<link href="https://fonts.googleapis.com/css?family=Jua|Roboto+Mono&display=swap" rel="stylesheet">` 
 
-### Adding the Stylesheet Link
+##### Adding the Stylesheet Link
 It is important that we link a stylesheet to web-page, this is so that the browser knows where to look for the CSS styling commands. To link the stylesheet we use the following format `<link rel="stylesheet" href="path of stylesheet file">`. For the PawPulse website the name of the stylesheet is simply style.css so the code becomes `<link rel="stylesheet" href="style.css">`
 
 _It is important to note that in the case of the PawPulse website the stylesheet file is kept within the same folder as the index.html file therefore we can link by simply using "style.css". If files are kept in separate folders then the full file path will have to be used. It is therefore good practice to keep all website files within the same folder._
 
-### Creating a top navigational menu
+#### Creating a top navigational menu
 Now that we have some basic parameters defined for our web-page lets start to add some content. Firstly lets add a top navigational menu so that users can navigate to other web-pages from the index.html. The navigational menu used within the PawPulse index.html has an image followed by three links hence this section will cover:
 * Adding images using HTML
 * Lists
@@ -144,7 +145,7 @@ To turn a list into a navigational menu links must be added. To add a link use t
 ```
 _Where "Home" and "Live Data" are linked to files within the website folder and "Github" is linked to an external web-page._
  
-### Creating the main content
+#### Creating the main content
 For the PawPulse index.html page only text-based content is used. This section will highlight how to this was done. The main points covered in this section are:
 * Sections
 * Text Types
@@ -187,7 +188,7 @@ The content is split into several section. This is useful for many reasons and n
 
 _The HTML div tag is also commonly used for defining groups of content, however, the div tag does not carry any information regarding the content as it is a non-semantic element (section is a semantic element). If we know that the content we are defining is to be a section then it is good practice to use the section tag instead of div._
 
-### Text Types
+##### Text Types
 In HTML there are various text types, a selection of these are given below:
 ```
 <h1>
@@ -222,7 +223,7 @@ In the PawPulse index.html `<h1>` is used for text corresponding to the "title-b
 ```
 By filling in the desired text at each point the code given previously is reached. 
 
-# Creating a bottom banner
+#### Creating a bottom banner
 Finally we would like to add a bottom banner to our web-page. This can hold information such as contact details, licenses, disclaimers, social media links, and a navigational menu. This section will only cover content types used in the bottom banner of the PawPulse index.html page. These are:
 * Contact Details
 * Licenses
